@@ -13,16 +13,16 @@ classic DeepMind DQN architecture and training pipeline, including:
    - Uses the ALE (Arcade Learning Environment) version of Ms. Pac-Man.
    - Applies standard Atari preprocessing:
        • Convert RGB frames to grayscale
-       • Resize frames to 84×84
+       • Resize frames to 84x84
        • Stack the most recent 4 frames to capture motion
    - Enables sticky actions (`repeat_action_probability=0.25`) so the
      environment matches the stochastic testing conditions recommended
      in modern Atari benchmarks.
 
-**Neural Network (MsPacmanDQN)**
+**Neural Network(s) (MsPacmanDQN and variations)
    - A convolutional network with three conv layers followed by two fully
      connected layers.
-   - Inputs: 4 stacked grayscale frames (shape 4×84×84)
+   - Inputs: 4 stacked grayscale frames (shape 4x84x84)
    - Outputs: a Q-value for each legal action.
    - Matches the architecture from the original DQN Atari Ms PacMan paper DQN.
 
@@ -37,7 +37,7 @@ classic DeepMind DQN architecture and training pipeline, including:
    - Maintains both:
        • Online network  — trains every step
        • Target network  — updated periodically for stable training
-   - Uses Adam optimizer and Mean Squared Error (MSE) loss.
+   - Uses Adam optimizer and Huber loss.
 
 **Training Loop**
    - Interacts with the environment for a specified number of episodes.
@@ -51,11 +51,10 @@ classic DeepMind DQN architecture and training pipeline, including:
    - Loads the best-performing checkpoint (`qnet_best.pt`).
    - Runs purely greedy (ε = 0) evaluation episodes.
    - Uses the same preprocessing and sticky-action setup as during
-     training to avoid train–test mismatch.
+     training to avoid train-test mismatch.
    - Logs results to CSV for later analysis.
 
 """
-
 
 # -----------------------------
 # Imports for PyTorch
@@ -65,7 +64,6 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.optim import Adam
 from torchinfo import summary
-
 
 import numpy as np
 from collections import deque
@@ -78,7 +76,6 @@ from datetime import datetime
 import argparse
 import cv2
 
-
 # -----------------------------
 # Imports for Gym Atari MsPacman
 # -----------------------------
@@ -86,87 +83,14 @@ import gymnasium as gym
 import ale_py
 from gymnasium.wrappers import FrameStackObservation
 
-timestamp = datetime.now().strftime("%Y%j_%H%M%S.%f")
-print(timestamp)
-print("Python:", os.sys.version)
-print("PyTorch:", torch.__version__)
-print("Gymnasium:",gym.__version__)
-print("===== SLURM INFO =====")
-slurm_job_id = os.environ.get("SLURM_JOB_ID")
-if slurm_job_id:
-    print(f"Slurm Job ID: {slurm_job_id}")
-else:
-    print("SLURM_JOB_ID not set.")
-
-print("Node:", os.environ.get("SLURMD_NODENAME"))
-print("Node list:", os.environ.get("SLURM_JOB_NODELIST"))
-print("Partition:", os.environ.get("SLURM_JOB_PARTITION"))
-print("======================")
-
-# Check available hardware
-if torch.cuda.is_available():
-    print(f'GPU is available, using GPU {torch.cuda.get_device_name(0)}')
-    device = torch.device('cuda')
-elif torch.mps.is_available():
-    print(f'Apple Metal Performance Shaders framework is available, using {torch.device("mps")}')
-    device = torch.device('mps')
-else:
-    print('Hardware acceleration not available, using CPU')
-    device = torch.device('cpu')
-
-num_episodes = 10000  # Default
-
-parser = argparse.ArgumentParser(description="Ms. Pac-Man DQN Training")
-
-parser.add_argument(
-    "--num_episodes",
-    type=int,
-    default=10000,
-    help="Number of training episodes (default: 10000)"
-)
-
-parser.add_argument(
-    "--experiment",
-    type=str,
-    default="baseline",
-    help="Experiment identifier (default: baseline)"
-)
-
-args = parser.parse_args()
-
-num_episodes = args.num_episodes
-experiment = args.experiment
-
-cnn_summary_file = f"cnn_summary_{experiment}.txt"
-log_file = f"log_pacman_{experiment}.csv"
-qnet_file = f"qnet_best_{experiment}.pt"
-
-print(f"Training for {num_episodes} episodes")
-
-class AtariPreprocess(gym.ObservationWrapper):
-    def __init__(self, env, height=84, width=84):
-        super().__init__(env)
-        self.height = height
-        self.width = width
-        self.observation_space = gym.spaces.Box(
-            low=0, high=255, shape=(self.height, self.width), dtype=np.uint8
-        )
-
-    def observation(self, obs):
-        # obs: (H, W, 3)
-        gray = cv2.cvtColor(obs, cv2.COLOR_RGB2GRAY)
-        resized = cv2.resize(gray, (self.width, self.height), interpolation=cv2.INTER_AREA)
-        return resized.astype(np.uint8)
-
-
+########################################################################################
+# ------- Start of model class definitions and their helpers ---------------------------
 
 # MsPacmanDQN is a neural network that maps states → Q-values.
-
 # This network receives:
 # a stack of 4 game frames (shape (4, 84, 84)),
 # 4 is the number of stacked frames
 # 84×84 is the downsampled grayscale image (standard DQN pre-processing)
-
 # and outputs:
 # a vector of Q-values, one for each possible action.
 
@@ -186,17 +110,18 @@ class MsPacmanDQN(nn.Module):
     The final fully connected layers map the extracted representation
     into a vector of Q-values, one for each action.
     """
+    model_name = "Baseline CNN"
 
     def __init__(self, num_actions, in_channels=4):
         super().__init__()
         # Input: (batch, in_channels=4, 84, 84)
 
-        # | Layer | Input → Output   | Kernel | Stride | Purpose                        |
-        # | ----- | ---------------- | ------ | ------ | ------------------------------ |
-        # | conv1 | 4 → 32 channels  | 8×8    | 4      | Capture large spatial patterns |
-        # | conv2 | 32 → 64 channels | 4×4    | 2      | Detect medium patterns         |
-        # | conv3 | 64 → 64 channels | 3×3    | 1      | Fine details                   |
-        # These layers reduce the image spatial size from 84×84 → 7×7 (exactly as in DQN).
+        # | Layer | Input → Output   | Kernel | Stride | Purpose                       |
+        # | ----- | ---------------- | ------ | ------ | ------------------------------|
+        # | conv1 | 4 → 32 channels  | 8×8    | 4      | Capture large spatial patterns|
+        # | conv2 | 32 → 64 channels | 4×4    | 2      | Detect medium patterns        |
+        # | conv3 | 64 → 64 channels | 3×3    | 1      | Fine details                  |
+        # These layers reduce the image spatial size from 84×84 → 7×7 (as in DQN)
 
         self.conv1 = nn.Conv2d(in_channels, 32, kernel_size=8, stride=4)
         self.conv2 = nn.Conv2d(32, 64, kernel_size=4, stride=2)
@@ -250,7 +175,299 @@ class MsPacmanDQN(nn.Module):
         x = F.relu(self.fc1(x))
         return self.out(x)  # Q-values for all actions
 
+class MsPacmanDQN_FC256(nn.Module):
+    """
+    Variant of the baseline MsPacmanDQN architecture that reduces the first
+    fully connected layer from 512 to 256 neurons.
 
+    All convolutional layers and activation functions remain unchanged.
+
+    This experiment evaluates whether reducing the number of trainable
+    parameters affects gameplay performance.
+    """
+    model_name = "Reduced FC (256)"
+    # Trainable parameters: 881,956
+    # Reduction from baseline: 47.7%
+
+    def __init__(self, num_actions, in_channels=4):
+        super().__init__()
+        # Input: (batch, in_channels=4, 84, 84)
+
+        # Convolutional layers identical to baseline architecture
+        # Reduce spatial dimensions from 84x84 to 7x7
+        self.conv1 = nn.Conv2d(in_channels, 32, kernel_size=8, stride=4)
+        self.conv2 = nn.Conv2d(32, 64, kernel_size=4, stride=2)
+        self.conv3 = nn.Conv2d(64, 64, kernel_size=3, stride=1)
+
+        # Fully connected layers
+        # Flatten 64 feature maps of size 7x7 = 3136 units
+        # Reduce FC1 from 512 to 256 neurons
+        self.fc1 = nn.Linear(64 * 7 * 7, 256)
+        self.out = nn.Linear(256, num_actions)
+
+    def forward(self, x):
+        # Normalize raw pixel values from [0, 255] to [0, 1]
+        x = x / 255.0
+
+        # Apply convolutional layers with ReLU activations
+        x = F.relu(self.conv1(x))
+        x = F.relu(self.conv2(x))
+        x = F.relu(self.conv3(x))
+
+        # Flatten all feature maps into a single vector per sample
+        x = x.view(x.size(0), -1)
+
+        # Fully connected layers (dense representation → Q-values)
+        x = F.relu(self.fc1(x))
+        return self.out(x)  # Q-values for all actions
+
+class MsPacmanDQN_FC128(nn.Module):
+    """
+    Variant of the baseline MsPacmanDQN architecture that reduces the first
+    fully connected layer from 512 to 128 neurons.
+
+    All convolutional layers and activation functions remain unchanged.
+
+    This experiment evaluates whether reducing the number of trainable
+    parameters affects gameplay performance.
+    """
+    model_name = "Reduced FC (128)"
+    # Trainable parameters: 479,844
+    # Reduction from baseline: 71.5%
+
+    def __init__(self, num_actions, in_channels=4):
+        super().__init__()
+        # Input: (batch, in_channels=4, 84, 84)
+
+        # Convolutional layers identical to baseline architecture
+        # Reduce spatial dimensions from 84x84 to 7x7
+        self.conv1 = nn.Conv2d(in_channels, 32, kernel_size=8, stride=4)
+        self.conv2 = nn.Conv2d(32, 64, kernel_size=4, stride=2)
+        self.conv3 = nn.Conv2d(64, 64, kernel_size=3, stride=1)
+
+        # Fully connected layers
+        # Flatten 64 feature maps of size 7x7 = 3136 units
+        # Reduce FC1 from 512 to 128 neurons
+        self.fc1 = nn.Linear(64 * 7 * 7, 128)
+        self.out = nn.Linear(128, num_actions)
+
+    def forward(self, x):
+        # Normalize raw pixel values from [0, 255] to [0, 1]
+        x = x / 255.0
+
+        # Apply convolutional layers with ReLU activations
+        x = F.relu(self.conv1(x))
+        x = F.relu(self.conv2(x))
+        x = F.relu(self.conv3(x))
+
+        # Flatten all feature maps into a single vector per sample
+        x = x.view(x.size(0), -1)
+
+        # Fully connected layers (dense representation → Q-values)
+        x = F.relu(self.fc1(x))
+        return self.out(x)  # Q-values for all actions
+
+class MsPacmanDQN_Wide(nn.Module):
+    """
+    Variant of the baseline MsPacmanDQN architecture that doubles
+    the number of filters in each convolutional layer.
+    
+    Conv1: 32 -> 64 filters
+    Conv2: 64 -> 128 filters
+    Conv3: 64 -> 128 filters
+    
+    Kernel sizes, strides, activation functions, spatial receptive
+    fields, and fully connected layer widths remain unchanged.
+    
+    This experiment investigates whether increased convolutional
+    feature-extraction capacity improves learning efficiency and
+    gameplay performance.
+    """
+    model_name = "wide"
+
+    def __init__(self, num_actions, in_channels=4):
+        super().__init__()
+        # Input: (batch, in_channels=4, 84, 84)
+        self.conv1 = nn.Conv2d(in_channels, 64, kernel_size=8, stride=4)
+        self.conv2 = nn.Conv2d(64, 128, kernel_size=4, stride=2)
+        self.conv3 = nn.Conv2d(128, 128, kernel_size=3, stride=1)
+        
+        self.fc1 = nn.Linear(128 * 7 * 7, 512)
+        self.out = nn.Linear(512, num_actions)
+
+    def forward(self, x):
+        # Normalize raw pixel values from [0, 255] to [0, 1]
+        x = x / 255.0
+
+        # Apply convolutional layers with ReLU activations
+        x = F.relu(self.conv1(x))
+        x = F.relu(self.conv2(x))
+        x = F.relu(self.conv3(x))
+
+        # Flatten all feature maps into a single vector per sample
+        x = x.view(x.size(0), -1)
+
+        # Fully connected layers (dense representation → Q-values)
+        x = F.relu(self.fc1(x))
+        return self.out(x)  # Q-values for all actions        
+
+
+class MsPacmanDQN_Deep(nn.Module):
+    """
+    Variant of the baseline MsPacmanDQN architecture that adds
+    a fourth convolutional layer.
+
+    This experiment investigates whether increased network depth
+    and a larger spatial receptive field improve learning efficiency
+    and gameplay performance.
+
+    Architectural changes from the baseline:
+    - Add a fourth convolutional layer with 64 filters.
+    - Increase the final convolutional receptive field from 36x36
+      to 52x52 pixels.
+    - Use padding to preserve the spatial dimensions of the
+      final feature maps (7x7).
+    - Preserve the original fully connected layer dimensions.
+
+    This approach minimizes changes to the total parameter count,
+    allowing for a more controlled comparison with the baseline.
+    """
+
+    model_name = "deep"
+
+    def __init__(self, num_actions, in_channels=4):
+        super().__init__()
+
+        # Input: 4 consecutive grayscale frames (4 x 84 x 84)
+
+        # Conv1: Extract initial spatial and temporal features
+        # Output: 32 x 20 x 20
+        # Receptive field: 8 x 8
+        self.conv1 = nn.Conv2d(in_channels, 32, kernel_size=8, stride=4)
+
+        # Conv2: Combine lower-level features into more complex features
+        # Output: 64 x 9 x 9
+        # Receptive field: 20 x 20
+        self.conv2 = nn.Conv2d(32, 64, kernel_size=4, stride=2)
+
+        # Conv3: Extract higher-level spatial features
+        # Output: 64 x 7 x 7
+        # Receptive field: 36 x 36
+        self.conv3 = nn.Conv2d(64, 64, kernel_size=3, stride=1)
+
+        # Conv4: Increase network depth and spatial receptive field
+        # Padding preserves the 7 x 7 spatial dimensions,
+        # avoiding changes to the fully connected layers.
+        # Output: 64 x 7 x 7
+        # Theoretical receptive field: 52 x 52
+        self.conv4 = nn.Conv2d(64, 64, kernel_size=3, stride=1, padding=1)
+
+        # Fully connected layers
+        # Flatten 64 feature maps of size 7 x 7 = 3136 units
+        # FC1 remains unchanged from the baseline architecture.
+        self.fc1 = nn.Linear(64 * 7 * 7, 512)
+
+        # Output layer: one estimated Q-value per possible action
+        self.out = nn.Linear(512, num_actions)
+
+    def forward(self, x):
+
+        # Normalize raw pixel values from [0, 255] to [0, 1]
+        x = x / 255.0
+
+        # Progressively extract spatial and temporal features
+        # using convolutional layers with ReLU activations.
+        x = F.relu(self.conv1(x))
+        x = F.relu(self.conv2(x))
+        x = F.relu(self.conv3(x))
+
+        # Additional convolutional layer allows features to be
+        # extracted from a larger region of the original input.
+        x = F.relu(self.conv4(x))
+
+        # Flatten all feature maps into a single vector per sample
+        # (batch, 64, 7, 7) -> (batch, 3136)
+        x = x.view(x.size(0), -1)
+
+        # Combine extracted features into a dense representation
+        # used to estimate the value of each possible action.
+        x = F.relu(self.fc1(x))
+
+        # Return Q-values for all actions.
+        # No output activation function is applied because
+        # Q-values are unrestricted estimates of discounted
+        # cumulative future rewards.
+        return self.out(x)
+
+
+class MsPacmanDQN_Kernel(nn.Module):
+    """
+    Variant of the baseline MsPacmanDQN architecture that modifies
+    convolutional kernel sizes.
+
+    This experiment investigates how receptive-field size
+    affects gameplay performance.
+
+    Architectural changes from the baseline:
+    - Changed kernel sizes from 8, 4, 3 to 4, 3, 3
+    - Reduced final convolutional receptive field from 36x36 to 28x28
+    - Increased flattened feature vector from 3136 to 4096
+
+    All other architectural hyperparameters remain unchanged.
+    """
+    model_name = "kernel"
+    def __init__(self, in_channels=4, num_actions=9):
+        super().__init__()
+
+        # Convolutional layers
+        self.conv1 = nn.Conv2d(in_channels, 32, kernel_size=4, stride=4)
+        self.conv2 = nn.Conv2d(32, 64, kernel_size=3, stride=2)
+        self.conv3 = nn.Conv2d(64, 64, kernel_size=3, stride=1)
+
+        # Fully connected layers
+        self.fc1 = nn.Linear(64 * 8 * 8, 512)
+        self.fc2 = nn.Linear(512, num_actions)
+
+    def forward(self, x):
+        x = F.relu(self.conv1(x))
+        x = F.relu(self.conv2(x))
+        x = F.relu(self.conv3(x))
+
+        # Flatten convolutional output
+        x = torch.flatten(x, start_dim=1)
+
+        x = F.relu(self.fc1(x))
+        x = self.fc2(x)
+
+        return x
+
+# ------- End of model class definitions and their helpers -----------------------------
+########################################################################################
+
+MODEL_CLASSES = {
+    "baseline": MsPacmanDQN,
+    "fc256": MsPacmanDQN_FC256,
+    "fc128": MsPacmanDQN_FC128,
+    "wide": MsPacmanDQN_Wide,
+    "deep": MsPacmanDQN_Deep,
+    "kernel": MsPacmanDQN_Kernel,
+    }
+
+class AtariPreprocess(gym.ObservationWrapper):
+    def __init__(self, env, height=84, width=84):
+        super().__init__(env)
+        self.height = height
+        self.width = width
+        self.observation_space = gym.spaces.Box(
+            low=0, high=255, shape=(self.height, self.width), dtype=np.uint8
+        )
+
+    def observation(self, obs):
+        # obs: (H, W, 3)
+        gray = cv2.cvtColor(obs, cv2.COLOR_RGB2GRAY)
+        resized = cv2.resize(gray, (self.width, self.height),
+                             interpolation=cv2.INTER_AREA)
+        return resized.astype(np.uint8)
 
 class ReplayMemory:
     def __init__(self, capacity):
@@ -264,8 +481,6 @@ class ReplayMemory:
 
     def __len__(self):
         return len(self.buffer)
-
-
 
 class GymDQNAgent:
     def __init__(
@@ -300,15 +515,15 @@ class GymDQNAgent:
         self.total_steps = 0
 
     def epsilon(self):
-        # Epsilon Decay: 
-        # Typically, epsilon is initialized to a relatively high value (e.g., 1.0) 
-        # at the beginning of training, ensuring a high degree of exploration (random action, 
-        # even if it doesn't currently appear to be the best.)
-        # This allows the agent to gather a diverse range of experiences and build up 
-        # its initial estimates of Q-values. 
-        # As training progresses and the agent learns more about the environment, epsilon
-        # epsilon is gradually decreased (linear decay). 
-        # This shifts the balance towards exploitation, allowing the agent to leverage 
+        # Epsilon Decay:
+        # Typically, epsilon is initialized to a relatively high value (e.g., 1.0)
+        # at the beginning of training, ensuring a high degree of exploration
+        # (random action, even if it doesn't currently appear to be the best.)
+        # This allows the agent to gather a diverse range of experiences and build up
+        # its initial estimates of Q-values.
+        # As training progresses and the agent learns more about the environment,
+        # epsilon is gradually decreased (linear decay).
+        # This shifts the balance towards exploitation, allowing the agent to leverage
         # its learned knowledge to achieve higher rewards.
 
         # frac will be a based upon the number of steps in the last episode
@@ -331,8 +546,10 @@ class GymDQNAgent:
 
         # What are gradients?
         # A gradient = the derivative of the loss with respect to a weight.
-        # It tells the network: “If I nudge this weight up or down, how much would my loss change?”
-        # Gradients are used for learning, because optimizers like Adam or SGD use them to update weights
+        # It tells the network: “If I nudge this weight up or down,
+        # how much would my loss change?”
+        # Gradients are used for learning, because optimizers like Adam or SGD 
+        # use them to update weights
         # So gradients are only needed when we are training (doing backpropagation).
 
         # Do not track gradients for anything inside this block
@@ -341,7 +558,7 @@ class GymDQNAgent:
         # Do not want PyTorch to compute gradients
 
         with torch.no_grad():
-            q_values = self.qnet(state)  
+            q_values = self.qnet(state)
             action = q_values.argmax(dim=1).item()
         return action
 
@@ -376,21 +593,19 @@ class GymDQNAgent:
         # 4. Q(s,a) using online network
         q_values = self.qnet(states)                  # (B, num_actions)
         q_sa = q_values.gather(1, actions)            # (B, 1)
-    
+
         # 5. TD target using target network
         # TD stands for Temporal Difference.
-        # What Is the TD Target? It is the value you want your Q-network 
-        # to produce for the (state, action) pair you just experienced.        
+        # What Is the TD Target? It is the value you want your Q-network
+        # to produce for the (state, action) pair you just experienced.
         with torch.no_grad():
             next_q_values = self.tnet(next_states)    # (B, num_actions)
             max_next_q = next_q_values.max(dim=1, keepdim=True)[0]
             target = rewards + self.gamma * (1.0 - dones) * max_next_q
-    
-        # 6. Compute MSE (Mean Squared Error) loss
-        # How wrong the Q-network’s prediction was on this sample.
-        # We quantify that error as loss. 
-        loss = torch.nn.functional.mse_loss(q_sa, target)
-    
+
+        # 6. Compute Huber loss
+        loss = torch.nn.functional.smooth_l1_loss(q_sa, target)
+
        # 7. Optimize
         # Clear previous gradients.
         # Backpropagate the loss to calculate gradients.
@@ -405,15 +620,77 @@ class GymDQNAgent:
         loss.backward()
         # Uses Adam to update the network weights
         self.optimizer.step()
-    
+
         # 8. Update target network
         self.total_steps += 1
         if self.total_steps % self.target_update_freq == 0:
             self.tnet.load_state_dict(self.qnet.state_dict())
-    
-        return loss.item()
-    
 
+        return loss.item()
+
+########################################################################################
+# Start of program execution
+timestamp = datetime.now().strftime("%Y%j_%H%M%S.%f")
+print(f"Starting {timestamp}")
+print("Python:", os.sys.version)
+print("PyTorch:", torch.__version__)
+print("Gymnasium:",gym.__version__)
+print("===== SLURM INFO =====")
+slurm_job_id = os.environ.get("SLURM_JOB_ID")
+if slurm_job_id:
+    print(f"Slurm Job ID: {slurm_job_id}")
+else:
+    print("SLURM_JOB_ID not set.")
+
+print("Node:", os.environ.get("SLURMD_NODENAME"))
+print("Node list:", os.environ.get("SLURM_JOB_NODELIST"))
+print("Partition:", os.environ.get("SLURM_JOB_PARTITION"))
+print("======================")
+
+# Check available hardware
+if torch.cuda.is_available():
+    print(f'GPU is available, using GPU {torch.cuda.get_device_name(0)}')
+    device = torch.device('cuda')
+elif torch.mps.is_available():
+    print(f'Apple Metal Performance Shaders framework is available, using {torch.device("mps")}')
+    device = torch.device('mps')
+else:
+    print('Hardware acceleration not available, using CPU')
+    device = torch.device('cpu')
+
+
+parser = argparse.ArgumentParser(description="Ms. Pac-Man DQN Training")
+
+parser.add_argument(
+    "--num_episodes",
+    type=int,
+    default=10000,
+    help="Number of training episodes (default: 10000)"
+)
+
+parser.add_argument(
+    "--experiment",
+    type=str,
+    choices=MODEL_CLASSES.keys(),
+    default="baseline",
+    help="Experiment identifier (default: baseline)"
+)
+
+args = parser.parse_args()
+
+num_episodes = args.num_episodes
+experiment = args.experiment
+
+cnn_summary_file = f"cnn_summary_{experiment}.txt"
+log_file = f"log_pacman_{experiment}.csv"
+qnet_file = f"qnet_best_{experiment}.pt"
+
+print(f"Training for {num_episodes} episodes")
+
+# Set random seed to the answer to everything!
+random.seed(42)
+np.random.seed(42)
+torch.manual_seed(42)
 
 # Create an environment for training
 train_env = gym.make(
@@ -452,10 +729,10 @@ print()
 # gets updated every training step by gradient descent
 # learns from replay buffer samples
 # is constantly changing as it learns
-qnet = MsPacmanDQN(num_actions, in_channels=4).to(device)
+qnet = MODEL_CLASSES[experiment](num_actions, in_channels=4).to(device)
 
 # print structure of CNN
-print("CCN Model Structure:\n")
+print(f"CCN Model Structure: {qnet.model_name}\n")
 for name, layer in qnet.named_children():
     print(f"({name}): {layer}")
 
@@ -479,7 +756,7 @@ print(model_stats)
 # stays frozen for many iterations
 # is used only to compute stable targets for learning
 # is updated only occasionally (e.g., every 5,000 steps or every N episodes)
-tnet = MsPacmanDQN(num_actions, in_channels=4).to(device)
+tnet = MODEL_CLASSES[experiment](num_actions, in_channels=4).to(device)
 tnet.load_state_dict(qnet.state_dict())
 
 memory = ReplayMemory(capacity=20000)  
@@ -517,17 +794,17 @@ print(timestamp)
 with open(log_file, "w", newline="") as f:
     writer = csv.writer(f)
     writer.writerow([
-        "timestamp", "phase", "episode", "return",
+        "experiment", "timestamp", "phase", "episode", "return",
         "steps", "loss", "epsilon"
     ])
 
 print(log_file, "created")
 
-
 print("Running", num_episodes, "Training episodes")
 phase = "train"
 for episode in range(num_episodes):
-    obs, info = train_env.reset()
+    # Set random seed when its the first episode
+    obs, info = train_env.reset(seed=42 if episode == 0 else None)
 
     total_loss = 0.0
     loss_count = 0
@@ -580,13 +857,14 @@ for episode in range(num_episodes):
     timestamp = datetime.now().strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3]
     if print_debugging:
         print(
-            f"[{timestamp}] Episode {episode}, return: {episode_return}, steps: {steps}, loss: {episode_loss}, epsilon: {agent.epsilon():.3f}"
-    )
+              f"[{timestamp}] Episode {episode}, return: {episode_return}, steps: {steps}, loss: {episode_loss}, epsilon: {agent.epsilon():.3f}"
+             )
 
     # Append CSV row
     with open(log_file, "a", newline="") as f:
         writer = csv.writer(f)
         writer.writerow([
+            experiment,
             timestamp,
             phase,
             episode,
@@ -621,11 +899,15 @@ for episode in range(num_episodes):
             best_last100_avg = avg_last_ret
             torch.save(qnet.state_dict(), qnet_file)
             print(f"qnet saved with best last-100 avg reward = {avg_last_ret:.2f}")
+train_env.close()
 
-
+# Set random seed to the answer to everything!
+random.seed(442)
+np.random.seed(442)
+torch.manual_seed(442)
 
 # Now create an environment for testing (repeat_action_probability=0.25)
-# Using ALE sticky actions is the standard, recommended, 
+# Using ALE sticky actions is the standard, recommended,
 # and most academically accepted way to test Atari DQN performance.
 test_env = gym.make(
     "ALE/MsPacman-v5",
@@ -650,9 +932,9 @@ print()
 
 qnet.to(device)
 
-def run_test_episode(qnet, env, device):
+def run_test_episode(qnet, env, device, episode):
     # Reset environment and get the initial stacked frames
-    obs, info = env.reset()
+    obs, info = env.reset(seed=442 if episode == 0 else None)
     state = np.array(obs, copy=False)   # Preprocessed observation (4 stacked frames)
 
     done = False
@@ -674,8 +956,7 @@ def run_test_episode(qnet, env, device):
         with torch.no_grad():
             q_values = qnet(state_tensor)
             action = q_values.argmax(dim=1).item()
-            if steps % 100 == 0:
-                print(f"Step {steps}: action={action}, Q-values={q_values.cpu().numpy().round(2)}")
+
 
         # Step the environment using the chosen action
         next_obs, reward, terminated, truncated, info = env.step(action)
@@ -695,6 +976,8 @@ if os.path.exists(qnet_file):
     print(f"loading {qnet_file}")
     state_dict = torch.load(qnet_file, map_location=device, weights_only=True)
     qnet.load_state_dict(state_dict)
+else:
+    raise FileNotFoundError(f"Model checkpoint not found: {qnet_file}")
 
 
 phase = "test"
@@ -704,11 +987,13 @@ num_test_episodes = max(10, round(num_episodes * 0.01))
 print(f"Running {num_test_episodes} testing episodes")
 
 for episode in range(num_test_episodes):
-    episode_return, steps = run_test_episode(qnet, test_env, device)
+    episode_return, steps = run_test_episode(qnet, test_env, device, episode)
+    timestamp = datetime.now().strftime("%Y%j_%H%M%S.%f")
     # Append CSV row
     with open(log_file, "a", newline="") as f:
         writer = csv.writer(f)
         writer.writerow([
+            experiment,
             timestamp,
             phase,
             episode,
@@ -716,3 +1001,5 @@ for episode in range(num_test_episodes):
             steps,
             None,
             None])
+
+test_env.close()

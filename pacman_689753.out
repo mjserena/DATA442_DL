@@ -1,0 +1,1564 @@
+==== SLURM job started on hi07.sciclone.wm.edu at Sat Nov 21 05:45:03 PM EST 2026 ====
+Changing to project directory...
+PWD after cd: /sciclone/home/mjserena/data442_DL
+Now running MsPacman_DL.py...
+Starting 2026325_174509.760129
+Python: 3.12.7 (main, Oct 16 2024, 04:37:19) [Clang 18.1.8 ]
+PyTorch: 2.5.1+cu121
+Gymnasium: 1.4.0
+===== SLURM INFO =====
+Slurm Job ID: 689753
+Node: hi07
+Node list: hi07
+Partition: hima
+======================
+GPU is available, using GPU Tesla V100-PCIE-16GB
+Training for 10000 episodes
+A.L.E: Arcade Learning Environment (version 0.12.1+8a8fafb)
+[Powered by Stella]
+train_env: Box(0, 255, (4, 84, 84), uint8) Discrete(9)
+What device(s) can torch use in your environment?
+GPU is available, using cuda
+
+CCN Model Structure: Baseline CNN
+
+(conv1): Conv2d(4, 32, kernel_size=(8, 8), stride=(4, 4))
+    weight: torch.Size([32, 4, 8, 8])
+    bias: torch.Size([32])
+(conv2): Conv2d(32, 64, kernel_size=(4, 4), stride=(2, 2))
+    weight: torch.Size([64, 32, 4, 4])
+    bias: torch.Size([64])
+(conv3): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1))
+    weight: torch.Size([64, 64, 3, 3])
+    bias: torch.Size([64])
+(fc1): Linear(in_features=3136, out_features=512, bias=True)
+    weight: torch.Size([512, 3136])
+    bias: torch.Size([512])
+(out): Linear(in_features=512, out_features=9, bias=True)
+    weight: torch.Size([9, 512])
+    bias: torch.Size([9])
+
+============================================================================================================================================
+Layer (type:depth-idx)                   Input Shape               Output Shape              Param #                   Kernel Shape
+============================================================================================================================================
+MsPacmanDQN                              [1, 4, 84, 84]            [1, 9]                    --                        --
+├─Conv2d: 1-1                            [1, 4, 84, 84]            [1, 32, 20, 20]           8,224                     [8, 8]
+├─Conv2d: 1-2                            [1, 32, 20, 20]           [1, 64, 9, 9]             32,832                    [4, 4]
+├─Conv2d: 1-3                            [1, 64, 9, 9]             [1, 64, 7, 7]             36,928                    [3, 3]
+├─Linear: 1-4                            [1, 3136]                 [1, 512]                  1,606,144                 --
+├─Linear: 1-5                            [1, 512]                  [1, 9]                    4,617                     --
+============================================================================================================================================
+Total params: 1,688,745
+Trainable params: 1,688,745
+Non-trainable params: 0
+Total mult-adds (Units.MEGABYTES): 9.37
+============================================================================================================================================
+Input size (MB): 0.11
+Forward/backward pass size (MB): 0.17
+Params size (MB): 6.75
+Estimated Total Size (MB): 7.04
+============================================================================================================================================
+2026325_174513.287003
+log_pacman_baseline.csv created
+Running 10000 Training episodes
+Reinforcement Learning Status at: 2026325_175033.536496
+	Completed 100 training episodes
+	Average Rewards over all training: 328.20
+	Average Rewards for last 100 episodes: 328.20
+	Average Length  for last 100 episodes: 522.50
+	Average Time per episode (last 100): 3.1911 seconds
+------------------------------------------------------------
+qnet saved with best last-100 avg reward = 328.20
+Reinforcement Learning Status at: 2026325_175735.511140
+	Completed 200 training episodes
+	Average Rewards over all training: 453.25
+	Average Rewards for last 100 episodes: 578.30
+	Average Length  for last 100 episodes: 611.44
+	Average Time per episode (last 100): 4.2093 seconds
+------------------------------------------------------------
+qnet saved with best last-100 avg reward = 578.30
+Reinforcement Learning Status at: 2026325_180455.119844
+	Completed 300 training episodes
+	Average Rewards over all training: 556.87
+	Average Rewards for last 100 episodes: 764.10
+	Average Length  for last 100 episodes: 619.38
+	Average Time per episode (last 100): 4.3857 seconds
+------------------------------------------------------------
+qnet saved with best last-100 avg reward = 764.10
+Reinforcement Learning Status at: 2026325_181200.640930
+	Completed 400 training episodes
+	Average Rewards over all training: 617.88
+	Average Rewards for last 100 episodes: 800.90
+	Average Length  for last 100 episodes: 607.34
+	Average Time per episode (last 100): 4.2448 seconds
+------------------------------------------------------------
+qnet saved with best last-100 avg reward = 800.90
+Reinforcement Learning Status at: 2026325_181950.904134
+	Completed 500 training episodes
+	Average Rewards over all training: 685.52
+	Average Rewards for last 100 episodes: 956.10
+	Average Length  for last 100 episodes: 667.14
+	Average Time per episode (last 100): 4.6922 seconds
+------------------------------------------------------------
+qnet saved with best last-100 avg reward = 956.10
+Reinforcement Learning Status at: 2026325_182819.635588
+	Completed 600 training episodes
+	Average Rewards over all training: 749.22
+	Average Rewards for last 100 episodes: 1067.70
+	Average Length  for last 100 episodes: 723.22
+	Average Time per episode (last 100): 5.0769 seconds
+------------------------------------------------------------
+qnet saved with best last-100 avg reward = 1067.70
+Reinforcement Learning Status at: 2026325_183643.827117
+	Completed 700 training episodes
+	Average Rewards over all training: 797.64
+	Average Rewards for last 100 episodes: 1088.20
+	Average Length  for last 100 episodes: 715.80
+	Average Time per episode (last 100): 5.0315 seconds
+------------------------------------------------------------
+qnet saved with best last-100 avg reward = 1088.20
+Reinforcement Learning Status at: 2026325_184512.319799
+	Completed 800 training episodes
+	Average Rewards over all training: 840.56
+	Average Rewards for last 100 episodes: 1141.00
+	Average Length  for last 100 episodes: 721.30
+	Average Time per episode (last 100): 5.0745 seconds
+------------------------------------------------------------
+qnet saved with best last-100 avg reward = 1141.00
+Reinforcement Learning Status at: 2026325_185318.349752
+	Completed 900 training episodes
+	Average Rewards over all training: 863.99
+	Average Rewards for last 100 episodes: 1051.40
+	Average Length  for last 100 episodes: 688.30
+	Average Time per episode (last 100): 4.8499 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026325_190214.813523
+	Completed 1000 training episodes
+	Average Rewards over all training: 900.22
+	Average Rewards for last 100 episodes: 1226.30
+	Average Length  for last 100 episodes: 765.98
+	Average Time per episode (last 100): 5.3550 seconds
+------------------------------------------------------------
+qnet saved with best last-100 avg reward = 1226.30
+Reinforcement Learning Status at: 2026325_191106.234315
+	Completed 1100 training episodes
+	Average Rewards over all training: 929.94
+	Average Rewards for last 100 episodes: 1227.10
+	Average Length  for last 100 episodes: 756.54
+	Average Time per episode (last 100): 5.3038 seconds
+------------------------------------------------------------
+qnet saved with best last-100 avg reward = 1227.10
+Reinforcement Learning Status at: 2026325_192000.123764
+	Completed 1200 training episodes
+	Average Rewards over all training: 955.72
+	Average Rewards for last 100 episodes: 1239.30
+	Average Length  for last 100 episodes: 755.72
+	Average Time per episode (last 100): 5.3285 seconds
+------------------------------------------------------------
+qnet saved with best last-100 avg reward = 1239.30
+Reinforcement Learning Status at: 2026325_192910.192412
+	Completed 1300 training episodes
+	Average Rewards over all training: 983.28
+	Average Rewards for last 100 episodes: 1314.00
+	Average Length  for last 100 episodes: 787.38
+	Average Time per episode (last 100): 5.4902 seconds
+------------------------------------------------------------
+qnet saved with best last-100 avg reward = 1314.00
+Reinforcement Learning Status at: 2026325_193752.683292
+	Completed 1400 training episodes
+	Average Rewards over all training: 1003.07
+	Average Rewards for last 100 episodes: 1260.40
+	Average Length  for last 100 episodes: 750.30
+	Average Time per episode (last 100): 5.2145 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026325_194723.053480
+	Completed 1500 training episodes
+	Average Rewards over all training: 1031.31
+	Average Rewards for last 100 episodes: 1426.70
+	Average Length  for last 100 episodes: 809.40
+	Average Time per episode (last 100): 5.6940 seconds
+------------------------------------------------------------
+qnet saved with best last-100 avg reward = 1426.70
+Reinforcement Learning Status at: 2026325_195640.627534
+	Completed 1600 training episodes
+	Average Rewards over all training: 1057.21
+	Average Rewards for last 100 episodes: 1445.70
+	Average Length  for last 100 episodes: 800.00
+	Average Time per episode (last 100): 5.5653 seconds
+------------------------------------------------------------
+qnet saved with best last-100 avg reward = 1445.70
+Reinforcement Learning Status at: 2026325_200544.847861
+	Completed 1700 training episodes
+	Average Rewards over all training: 1073.92
+	Average Rewards for last 100 episodes: 1341.30
+	Average Length  for last 100 episodes: 772.48
+	Average Time per episode (last 100): 5.4318 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026325_201514.196326
+	Completed 1800 training episodes
+	Average Rewards over all training: 1097.38
+	Average Rewards for last 100 episodes: 1496.20
+	Average Length  for last 100 episodes: 806.04
+	Average Time per episode (last 100): 5.6838 seconds
+------------------------------------------------------------
+qnet saved with best last-100 avg reward = 1496.20
+Reinforcement Learning Status at: 2026325_202441.642888
+	Completed 1900 training episodes
+	Average Rewards over all training: 1120.73
+	Average Rewards for last 100 episodes: 1541.00
+	Average Length  for last 100 episodes: 803.26
+	Average Time per episode (last 100): 5.6640 seconds
+------------------------------------------------------------
+qnet saved with best last-100 avg reward = 1541.00
+Reinforcement Learning Status at: 2026325_203408.298767
+	Completed 2000 training episodes
+	Average Rewards over all training: 1144.58
+	Average Rewards for last 100 episodes: 1597.70
+	Average Length  for last 100 episodes: 809.56
+	Average Time per episode (last 100): 5.6562 seconds
+------------------------------------------------------------
+qnet saved with best last-100 avg reward = 1597.70
+Reinforcement Learning Status at: 2026325_204311.016157
+	Completed 2100 training episodes
+	Average Rewards over all training: 1162.44
+	Average Rewards for last 100 episodes: 1519.70
+	Average Length  for last 100 episodes: 772.14
+	Average Time per episode (last 100): 5.4168 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026325_205247.072552
+	Completed 2200 training episodes
+	Average Rewards over all training: 1180.67
+	Average Rewards for last 100 episodes: 1563.40
+	Average Length  for last 100 episodes: 822.40
+	Average Time per episode (last 100): 5.7509 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026325_210210.587545
+	Completed 2300 training episodes
+	Average Rewards over all training: 1197.60
+	Average Rewards for last 100 episodes: 1570.10
+	Average Length  for last 100 episodes: 798.86
+	Average Time per episode (last 100): 5.6255 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026325_211138.606770
+	Completed 2400 training episodes
+	Average Rewards over all training: 1215.07
+	Average Rewards for last 100 episodes: 1616.80
+	Average Length  for last 100 episodes: 804.56
+	Average Time per episode (last 100): 5.6705 seconds
+------------------------------------------------------------
+qnet saved with best last-100 avg reward = 1616.80
+Reinforcement Learning Status at: 2026325_212101.197639
+	Completed 2500 training episodes
+	Average Rewards over all training: 1233.64
+	Average Rewards for last 100 episodes: 1679.50
+	Average Length  for last 100 episodes: 803.00
+	Average Time per episode (last 100): 5.6155 seconds
+------------------------------------------------------------
+qnet saved with best last-100 avg reward = 1679.50
+Reinforcement Learning Status at: 2026325_213035.816783
+	Completed 2600 training episodes
+	Average Rewards over all training: 1244.12
+	Average Rewards for last 100 episodes: 1505.90
+	Average Length  for last 100 episodes: 816.40
+	Average Time per episode (last 100): 5.7357 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026325_213939.203061
+	Completed 2700 training episodes
+	Average Rewards over all training: 1253.80
+	Average Rewards for last 100 episodes: 1505.60
+	Average Length  for last 100 episodes: 771.54
+	Average Time per episode (last 100): 5.4242 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026325_214846.875000
+	Completed 2800 training episodes
+	Average Rewards over all training: 1264.43
+	Average Rewards for last 100 episodes: 1551.40
+	Average Length  for last 100 episodes: 774.36
+	Average Time per episode (last 100): 5.4670 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026325_215816.098915
+	Completed 2900 training episodes
+	Average Rewards over all training: 1276.60
+	Average Rewards for last 100 episodes: 1617.50
+	Average Length  for last 100 episodes: 809.74
+	Average Time per episode (last 100): 5.6825 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026325_220732.213663
+	Completed 3000 training episodes
+	Average Rewards over all training: 1287.86
+	Average Rewards for last 100 episodes: 1614.20
+	Average Length  for last 100 episodes: 798.50
+	Average Time per episode (last 100): 5.5514 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026325_221638.258495
+	Completed 3100 training episodes
+	Average Rewards over all training: 1296.61
+	Average Rewards for last 100 episodes: 1559.20
+	Average Length  for last 100 episodes: 778.18
+	Average Time per episode (last 100): 5.4508 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026325_222612.122082
+	Completed 3200 training episodes
+	Average Rewards over all training: 1307.28
+	Average Rewards for last 100 episodes: 1638.20
+	Average Length  for last 100 episodes: 821.90
+	Average Time per episode (last 100): 5.7290 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026325_223531.638418
+	Completed 3300 training episodes
+	Average Rewards over all training: 1316.08
+	Average Rewards for last 100 episodes: 1597.70
+	Average Length  for last 100 episodes: 796.76
+	Average Time per episode (last 100): 5.5855 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026325_224502.524627
+	Completed 3400 training episodes
+	Average Rewards over all training: 1324.79
+	Average Rewards for last 100 episodes: 1612.20
+	Average Length  for last 100 episodes: 813.08
+	Average Time per episode (last 100): 5.6992 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026325_225425.017413
+	Completed 3500 training episodes
+	Average Rewards over all training: 1332.77
+	Average Rewards for last 100 episodes: 1603.90
+	Average Length  for last 100 episodes: 806.32
+	Average Time per episode (last 100): 5.6153 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026325_230351.229964
+	Completed 3600 training episodes
+	Average Rewards over all training: 1337.81
+	Average Rewards for last 100 episodes: 1514.20
+	Average Length  for last 100 episodes: 804.84
+	Average Time per episode (last 100): 5.6525 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026325_231313.032973
+	Completed 3700 training episodes
+	Average Rewards over all training: 1346.41
+	Average Rewards for last 100 episodes: 1655.90
+	Average Length  for last 100 episodes: 808.46
+	Average Time per episode (last 100): 5.6084 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026325_232238.997656
+	Completed 3800 training episodes
+	Average Rewards over all training: 1352.50
+	Average Rewards for last 100 episodes: 1577.90
+	Average Length  for last 100 episodes: 797.52
+	Average Time per episode (last 100): 5.6500 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026325_233158.119060
+	Completed 3900 training episodes
+	Average Rewards over all training: 1358.62
+	Average Rewards for last 100 episodes: 1591.20
+	Average Length  for last 100 episodes: 795.42
+	Average Time per episode (last 100): 5.5816 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026325_234120.964526
+	Completed 4000 training episodes
+	Average Rewards over all training: 1363.47
+	Average Rewards for last 100 episodes: 1552.70
+	Average Length  for last 100 episodes: 802.44
+	Average Time per episode (last 100): 5.6189 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026325_235059.339128
+	Completed 4100 training episodes
+	Average Rewards over all training: 1369.51
+	Average Rewards for last 100 episodes: 1611.20
+	Average Length  for last 100 episodes: 822.54
+	Average Time per episode (last 100): 5.7741 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_000004.809116
+	Completed 4200 training episodes
+	Average Rewards over all training: 1372.33
+	Average Rewards for last 100 episodes: 1487.80
+	Average Length  for last 100 episodes: 785.06
+	Average Time per episode (last 100): 5.4439 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_000935.935263
+	Completed 4300 training episodes
+	Average Rewards over all training: 1379.35
+	Average Rewards for last 100 episodes: 1674.40
+	Average Length  for last 100 episodes: 813.00
+	Average Time per episode (last 100): 5.7013 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_001902.701175
+	Completed 4400 training episodes
+	Average Rewards over all training: 1382.96
+	Average Rewards for last 100 episodes: 1538.00
+	Average Length  for last 100 episodes: 799.18
+	Average Time per episode (last 100): 5.6580 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_002831.545574
+	Completed 4500 training episodes
+	Average Rewards over all training: 1387.71
+	Average Rewards for last 100 episodes: 1596.90
+	Average Length  for last 100 episodes: 805.34
+	Average Time per episode (last 100): 5.6788 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_003737.048506
+	Completed 4600 training episodes
+	Average Rewards over all training: 1388.06
+	Average Rewards for last 100 episodes: 1403.60
+	Average Length  for last 100 episodes: 772.38
+	Average Time per episode (last 100): 5.4454 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_004640.872370
+	Completed 4700 training episodes
+	Average Rewards over all training: 1389.70
+	Average Rewards for last 100 episodes: 1465.10
+	Average Length  for last 100 episodes: 774.12
+	Average Time per episode (last 100): 5.4286 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_005556.287750
+	Completed 4800 training episodes
+	Average Rewards over all training: 1391.50
+	Average Rewards for last 100 episodes: 1476.10
+	Average Length  for last 100 episodes: 789.54
+	Average Time per episode (last 100): 5.5445 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_010522.434474
+	Completed 4900 training episodes
+	Average Rewards over all training: 1395.96
+	Average Rewards for last 100 episodes: 1610.20
+	Average Length  for last 100 episodes: 811.08
+	Average Time per episode (last 100): 5.6518 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_011417.971090
+	Completed 5000 training episodes
+	Average Rewards over all training: 1397.22
+	Average Rewards for last 100 episodes: 1459.10
+	Average Length  for last 100 episodes: 763.10
+	Average Time per episode (last 100): 5.3457 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_012335.761546
+	Completed 5100 training episodes
+	Average Rewards over all training: 1400.47
+	Average Rewards for last 100 episodes: 1562.90
+	Average Length  for last 100 episodes: 787.90
+	Average Time per episode (last 100): 5.5683 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_013235.444630
+	Completed 5200 training episodes
+	Average Rewards over all training: 1401.73
+	Average Rewards for last 100 episodes: 1465.70
+	Average Length  for last 100 episodes: 766.86
+	Average Time per episode (last 100): 5.3872 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_014158.901708
+	Completed 5300 training episodes
+	Average Rewards over all training: 1405.25
+	Average Rewards for last 100 episodes: 1588.50
+	Average Length  for last 100 episodes: 798.86
+	Average Time per episode (last 100): 5.6249 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_015108.030637
+	Completed 5400 training episodes
+	Average Rewards over all training: 1407.45
+	Average Rewards for last 100 episodes: 1524.20
+	Average Length  for last 100 episodes: 784.74
+	Average Time per episode (last 100): 5.4817 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_020030.636592
+	Completed 5500 training episodes
+	Average Rewards over all training: 1411.31
+	Average Rewards for last 100 episodes: 1619.30
+	Average Length  for last 100 episodes: 804.12
+	Average Time per episode (last 100): 5.6164 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_020950.145584
+	Completed 5600 training episodes
+	Average Rewards over all training: 1413.43
+	Average Rewards for last 100 episodes: 1530.20
+	Average Length  for last 100 episodes: 798.72
+	Average Time per episode (last 100): 5.5855 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_021903.668101
+	Completed 5700 training episodes
+	Average Rewards over all training: 1414.29
+	Average Rewards for last 100 episodes: 1462.50
+	Average Length  for last 100 episodes: 785.74
+	Average Time per episode (last 100): 5.5256 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_022818.675610
+	Completed 5800 training episodes
+	Average Rewards over all training: 1416.37
+	Average Rewards for last 100 episodes: 1534.80
+	Average Length  for last 100 episodes: 789.10
+	Average Time per episode (last 100): 5.5404 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_023738.594183
+	Completed 5900 training episodes
+	Average Rewards over all training: 1417.08
+	Average Rewards for last 100 episodes: 1458.60
+	Average Length  for last 100 episodes: 797.02
+	Average Time per episode (last 100): 5.5896 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_024640.345958
+	Completed 6000 training episodes
+	Average Rewards over all training: 1418.08
+	Average Rewards for last 100 episodes: 1476.70
+	Average Length  for last 100 episodes: 769.54
+	Average Time per episode (last 100): 5.4079 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_025554.711798
+	Completed 6100 training episodes
+	Average Rewards over all training: 1419.14
+	Average Rewards for last 100 episodes: 1482.70
+	Average Length  for last 100 episodes: 795.16
+	Average Time per episode (last 100): 5.5340 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_030514.708312
+	Completed 6200 training episodes
+	Average Rewards over all training: 1420.41
+	Average Rewards for last 100 episodes: 1498.10
+	Average Length  for last 100 episodes: 798.72
+	Average Time per episode (last 100): 5.5903 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_031422.733448
+	Completed 6300 training episodes
+	Average Rewards over all training: 1421.75
+	Average Rewards for last 100 episodes: 1505.10
+	Average Length  for last 100 episodes: 780.78
+	Average Time per episode (last 100): 5.4706 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_032330.667695
+	Completed 6400 training episodes
+	Average Rewards over all training: 1423.68
+	Average Rewards for last 100 episodes: 1545.10
+	Average Length  for last 100 episodes: 781.40
+	Average Time per episode (last 100): 5.4697 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_033250.530346
+	Completed 6500 training episodes
+	Average Rewards over all training: 1426.12
+	Average Rewards for last 100 episodes: 1581.90
+	Average Length  for last 100 episodes: 795.48
+	Average Time per episode (last 100): 5.5890 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_034210.202524
+	Completed 6600 training episodes
+	Average Rewards over all training: 1428.96
+	Average Rewards for last 100 episodes: 1613.60
+	Average Length  for last 100 episodes: 791.10
+	Average Time per episode (last 100): 5.5871 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_035111.967498
+	Completed 6700 training episodes
+	Average Rewards over all training: 1429.12
+	Average Rewards for last 100 episodes: 1439.70
+	Average Length  for last 100 episodes: 766.22
+	Average Time per episode (last 100): 5.4080 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_040015.304099
+	Completed 6800 training episodes
+	Average Rewards over all training: 1431.53
+	Average Rewards for last 100 episodes: 1593.30
+	Average Length  for last 100 episodes: 777.20
+	Average Time per episode (last 100): 5.4237 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_040931.770956
+	Completed 6900 training episodes
+	Average Rewards over all training: 1433.17
+	Average Rewards for last 100 episodes: 1544.70
+	Average Length  for last 100 episodes: 789.58
+	Average Time per episode (last 100): 5.5550 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_041850.282261
+	Completed 7000 training episodes
+	Average Rewards over all training: 1435.05
+	Average Rewards for last 100 episodes: 1564.50
+	Average Length  for last 100 episodes: 792.04
+	Average Time per episode (last 100): 5.5755 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_042801.838653
+	Completed 7100 training episodes
+	Average Rewards over all training: 1435.38
+	Average Rewards for last 100 episodes: 1458.50
+	Average Length  for last 100 episodes: 777.22
+	Average Time per episode (last 100): 5.5059 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_043731.914670
+	Completed 7200 training episodes
+	Average Rewards over all training: 1436.18
+	Average Rewards for last 100 episodes: 1493.50
+	Average Length  for last 100 episodes: 807.38
+	Average Time per episode (last 100): 5.6911 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_044658.083746
+	Completed 7300 training episodes
+	Average Rewards over all training: 1438.25
+	Average Rewards for last 100 episodes: 1586.70
+	Average Length  for last 100 episodes: 802.38
+	Average Time per episode (last 100): 5.6521 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_045546.648726
+	Completed 7400 training episodes
+	Average Rewards over all training: 1437.60
+	Average Rewards for last 100 episodes: 1390.30
+	Average Length  for last 100 episodes: 752.20
+	Average Time per episode (last 100): 5.2760 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_050449.329570
+	Completed 7500 training episodes
+	Average Rewards over all training: 1436.42
+	Average Rewards for last 100 episodes: 1349.10
+	Average Length  for last 100 episodes: 771.82
+	Average Time per episode (last 100): 5.4172 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_051407.552049
+	Completed 7600 training episodes
+	Average Rewards over all training: 1437.02
+	Average Rewards for last 100 episodes: 1482.40
+	Average Length  for last 100 episodes: 799.16
+	Average Time per episode (last 100): 5.5726 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_052336.166495
+	Completed 7700 training episodes
+	Average Rewards over all training: 1438.94
+	Average Rewards for last 100 episodes: 1584.80
+	Average Length  for last 100 episodes: 806.90
+	Average Time per episode (last 100): 5.6765 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_053240.206242
+	Completed 7800 training episodes
+	Average Rewards over all training: 1438.98
+	Average Rewards for last 100 episodes: 1441.60
+	Average Length  for last 100 episodes: 776.32
+	Average Time per episode (last 100): 5.4308 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_054116.232642
+	Completed 7900 training episodes
+	Average Rewards over all training: 1438.39
+	Average Rewards for last 100 episodes: 1392.70
+	Average Length  for last 100 episodes: 744.58
+	Average Time per episode (last 100): 5.1507 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_055011.120937
+	Completed 8000 training episodes
+	Average Rewards over all training: 1438.82
+	Average Rewards for last 100 episodes: 1472.70
+	Average Length  for last 100 episodes: 759.20
+	Average Time per episode (last 100): 5.3393 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_055905.450750
+	Completed 8100 training episodes
+	Average Rewards over all training: 1438.37
+	Average Rewards for last 100 episodes: 1402.30
+	Average Length  for last 100 episodes: 764.22
+	Average Time per episode (last 100): 5.3337 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_060818.446016
+	Completed 8200 training episodes
+	Average Rewards over all training: 1438.02
+	Average Rewards for last 100 episodes: 1409.80
+	Average Length  for last 100 episodes: 784.02
+	Average Time per episode (last 100): 5.5203 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_061737.000402
+	Completed 8300 training episodes
+	Average Rewards over all training: 1438.54
+	Average Rewards for last 100 episodes: 1481.00
+	Average Length  for last 100 episodes: 789.08
+	Average Time per episode (last 100): 5.5759 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_062639.827546
+	Completed 8400 training episodes
+	Average Rewards over all training: 1438.25
+	Average Rewards for last 100 episodes: 1414.20
+	Average Length  for last 100 episodes: 769.04
+	Average Time per episode (last 100): 5.4186 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_063524.384331
+	Completed 8500 training episodes
+	Average Rewards over all training: 1436.64
+	Average Rewards for last 100 episodes: 1301.90
+	Average Length  for last 100 episodes: 747.16
+	Average Time per episode (last 100): 5.2359 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_064417.163432
+	Completed 8600 training episodes
+	Average Rewards over all training: 1436.93
+	Average Rewards for last 100 episodes: 1460.80
+	Average Length  for last 100 episodes: 762.48
+	Average Time per episode (last 100): 5.3182 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_065337.904909
+	Completed 8700 training episodes
+	Average Rewards over all training: 1438.11
+	Average Rewards for last 100 episodes: 1539.70
+	Average Length  for last 100 episodes: 808.56
+	Average Time per episode (last 100): 5.5978 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_070239.920652
+	Completed 8800 training episodes
+	Average Rewards over all training: 1438.07
+	Average Rewards for last 100 episodes: 1434.90
+	Average Length  for last 100 episodes: 766.48
+	Average Time per episode (last 100): 5.4105 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_071136.764663
+	Completed 8900 training episodes
+	Average Rewards over all training: 1437.38
+	Average Rewards for last 100 episodes: 1376.40
+	Average Length  for last 100 episodes: 764.56
+	Average Time per episode (last 100): 5.3588 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_072033.413793
+	Completed 9000 training episodes
+	Average Rewards over all training: 1437.21
+	Average Rewards for last 100 episodes: 1422.40
+	Average Length  for last 100 episodes: 771.34
+	Average Time per episode (last 100): 5.3569 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_072944.558184
+	Completed 9100 training episodes
+	Average Rewards over all training: 1437.46
+	Average Rewards for last 100 episodes: 1459.90
+	Average Length  for last 100 episodes: 787.22
+	Average Time per episode (last 100): 5.5018 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_073844.432821
+	Completed 9200 training episodes
+	Average Rewards over all training: 1437.08
+	Average Rewards for last 100 episodes: 1402.90
+	Average Length  for last 100 episodes: 774.16
+	Average Time per episode (last 100): 5.3891 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_074759.759065
+	Completed 9300 training episodes
+	Average Rewards over all training: 1438.29
+	Average Rewards for last 100 episodes: 1549.60
+	Average Length  for last 100 episodes: 789.48
+	Average Time per episode (last 100): 5.5436 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_075722.282464
+	Completed 9400 training episodes
+	Average Rewards over all training: 1437.70
+	Average Rewards for last 100 episodes: 1382.20
+	Average Length  for last 100 episodes: 797.44
+	Average Time per episode (last 100): 5.6156 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_080634.713894
+	Completed 9500 training episodes
+	Average Rewards over all training: 1437.58
+	Average Rewards for last 100 episodes: 1426.50
+	Average Length  for last 100 episodes: 788.56
+	Average Time per episode (last 100): 5.5147 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_081509.709413
+	Completed 9600 training episodes
+	Average Rewards over all training: 1437.31
+	Average Rewards for last 100 episodes: 1411.20
+	Average Length  for last 100 episodes: 736.84
+	Average Time per episode (last 100): 5.1403 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_082402.616399
+	Completed 9700 training episodes
+	Average Rewards over all training: 1437.72
+	Average Rewards for last 100 episodes: 1477.20
+	Average Length  for last 100 episodes: 763.10
+	Average Time per episode (last 100): 5.3195 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_083254.033800
+	Completed 9800 training episodes
+	Average Rewards over all training: 1436.74
+	Average Rewards for last 100 episodes: 1342.40
+	Average Length  for last 100 episodes: 759.72
+	Average Time per episode (last 100): 5.3045 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_084131.163601
+	Completed 9900 training episodes
+	Average Rewards over all training: 1435.23
+	Average Rewards for last 100 episodes: 1287.20
+	Average Length  for last 100 episodes: 743.22
+	Average Time per episode (last 100): 5.1617 seconds
+------------------------------------------------------------
+Reinforcement Learning Status at: 2026326_085040.916278
+	Completed 10000 training episodes
+	Average Rewards over all training: 1435.39
+	Average Rewards for last 100 episodes: 1450.70
+	Average Length  for last 100 episodes: 775.88
+	Average Time per episode (last 100): 5.4879 seconds
+------------------------------------------------------------
+GPU is available, using cuda
+
+loading qnet_best_baseline.pt
+Running 100 testing episodes
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[146.96 147.96 147.31 150.56 147.58 148.65 149.16 146.22 148.69]]
+Step 500: action=6, Q-values=[[167.01 168.43 164.08 171.39 165.6  165.57 171.73 162.8  168.68]]
+[Testing] return: 860.0, steps: 587
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[149.63 149.83 147.84 152.38 149.74 149.62 151.82 146.76 150.94]]
+Step 500: action=0, Q-values=[[21.35 21.09 21.07 20.8  20.92 21.25 20.82 20.72 21.14]]
+Step 600: action=5, Q-values=[[152.29 151.89 152.15 153.68 152.29 153.79 153.27 150.63 152.32]]
+[Testing] return: 860.0, steps: 663
+Step 100: action=2, Q-values=[[364.55 363.01 365.15 360.61 365.09 364.49 360.16 364.82 358.68]]
+Step 200: action=3, Q-values=[[283.1  278.38 281.58 283.15 282.26 279.73 282.29 280.23 281.3 ]]
+Step 300: action=2, Q-values=[[179.48 177.79 179.94 178.54 179.56 179.32 178.83 179.21 177.55]]
+Step 400: action=4, Q-values=[[49.65 49.25 49.36 49.89 49.96 49.37 49.72 49.36 49.82]]
+Step 500: action=1, Q-values=[[18.24 18.32 18.07 18.02 18.18 17.81 18.1  17.9  18.19]]
+Step 600: action=4, Q-values=[[19.06 18.89 18.97 18.86 19.37 18.96 18.7  18.74 18.92]]
+Step 700: action=8, Q-values=[[48.44 48.64 48.01 47.72 48.34 47.84 48.03 48.1  48.83]]
+[Testing] return: 1650.0, steps: 791
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=1, Q-values=[[166.9  167.55 166.61 165.72 153.62 166.65 165.77 165.59 166.52]]
+Step 500: action=8, Q-values=[[63.05 62.15 61.12 63.7  62.76 62.31 63.93 61.67 64.35]]
+Step 600: action=8, Q-values=[[16.94 16.86 16.51 17.3  17.27 17.07 16.75 16.89 17.47]]
+Step 700: action=1, Q-values=[[36.75 37.98 36.05 37.88 36.93 36.69 37.6  36.27 37.79]]
+[Testing] return: 2840.0, steps: 783
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=3, Q-values=[[149.26 148.72 148.88 151.74 148.78 150.49 150.62 147.74 150.52]]
+Step 500: action=3, Q-values=[[147.28 147.46 147.91 149.03 148.51 149.   147.84 146.81 147.54]]
+[Testing] return: 850.0, steps: 505
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=4, Q-values=[[249.31 243.38 251.24 248.15 252.07 251.74 245.25 251.52 245.83]]
+Step 400: action=3, Q-values=[[202.58 200.7  193.11 206.48 206.3  193.61 203.17 196.28 203.8 ]]
+Step 500: action=2, Q-values=[[96.02 96.52 97.7  97.52 96.7  97.15 95.52 96.91 96.07]]
+[Testing] return: 1320.0, steps: 571
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[143.97 144.71 144.25 146.43 144.95 145.55 145.25 143.15 145.1 ]]
+Step 500: action=6, Q-values=[[167.01 168.43 164.08 171.39 165.6  165.57 171.73 162.8  168.68]]
+[Testing] return: 860.0, steps: 587
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[145.94 146.44 146.17 148.21 145.56 147.3  147.52 144.82 146.84]]
+Step 500: action=6, Q-values=[[145.97 147.8  145.07 148.67 146.46 146.26 149.14 143.63 146.55]]
+Step 600: action=3, Q-values=[[147.82 148.28 147.   149.94 148.71 148.07 148.81 146.35 147.49]]
+[Testing] return: 890.0, steps: 681
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[143.31 143.85 143.48 145.92 143.19 144.56 145.11 142.2  144.44]]
+Step 500: action=3, Q-values=[[126.35 126.84 124.33 129.74 127.13 125.05 128.15 123.38 127.15]]
+Step 600: action=5, Q-values=[[114.36 114.37 114.13 114.44 114.89 114.94 113.67 112.58 113.37]]
+Step 700: action=0, Q-values=[[22.34 22.27 21.88 21.54 21.89 22.02 21.68 21.61 21.78]]
+Step 800: action=3, Q-values=[[121.5  121.5  120.33 122.35 121.47 121.41 121.5  119.57 120.57]]
+[Testing] return: 990.0, steps: 853
+Step 100: action=2, Q-values=[[364.55 363.01 365.15 360.61 365.09 364.49 360.16 364.82 358.68]]
+Step 200: action=3, Q-values=[[283.1  278.38 281.58 283.15 282.26 279.73 282.29 280.23 281.3 ]]
+Step 300: action=2, Q-values=[[179.48 177.79 179.94 178.54 179.56 179.32 178.83 179.21 177.55]]
+Step 400: action=4, Q-values=[[50.08 49.78 49.84 50.23 50.41 49.95 50.06 49.79 50.06]]
+Step 500: action=4, Q-values=[[80.46 80.49 79.94 80.52 81.13 80.19 80.24 79.94 81.01]]
+Step 600: action=8, Q-values=[[21.66 21.62 21.18 21.73 21.62 21.41 21.47 21.07 22.13]]
+Step 700: action=8, Q-values=[[22.4  21.78 22.15 22.82 22.82 22.39 22.17 21.88 23.17]]
+Step 800: action=8, Q-values=[[20.79 19.99 20.66 20.74 20.94 20.95 21.   20.56 21.77]]
+[Testing] return: 1790.0, steps: 879
+Step 100: action=2, Q-values=[[364.55 363.01 365.15 360.61 365.09 364.49 360.16 364.82 358.68]]
+Step 200: action=3, Q-values=[[283.1  278.38 281.58 283.15 282.26 279.73 282.29 280.23 281.3 ]]
+Step 300: action=2, Q-values=[[179.48 177.79 179.94 178.54 179.56 179.32 178.83 179.21 177.55]]
+Step 400: action=3, Q-values=[[40.13 39.8  40.09 40.52 40.5  40.05 40.34 40.   40.4 ]]
+Step 500: action=1, Q-values=[[17.95 18.15 17.88 17.85 17.97 17.68 17.86 17.86 17.79]]
+Step 600: action=3, Q-values=[[28.41 28.48 28.78 29.25 28.61 28.73 29.01 28.84 29.04]]
+Step 700: action=2, Q-values=[[52.68 53.3  53.5  51.18 52.09 52.37 51.21 53.17 51.38]]
+[Testing] return: 1660.0, steps: 787
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=2, Q-values=[[158.25 158.16 158.28 157.08 143.76 158.27 156.99 157.49 157.86]]
+Step 500: action=1, Q-values=[[47.22 47.5  45.64 46.9  46.87 46.7  46.9  45.72 47.43]]
+Step 600: action=1, Q-values=[[34.76 34.92 34.07 34.45 34.87 34.88 34.07 34.38 34.32]]
+Step 700: action=8, Q-values=[[24.23 23.93 24.52 24.49 24.38 24.72 23.74 24.76 25.1 ]]
+[Testing] return: 1360.0, steps: 769
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=3, Q-values=[[149.69 149.59 149.51 152.03 150.1  151.13 150.76 148.3  151.09]]
+Step 500: action=3, Q-values=[[147.28 147.46 147.91 149.03 148.51 149.   147.84 146.81 147.54]]
+[Testing] return: 850.0, steps: 505
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[149.63 149.83 147.84 152.38 149.74 149.62 151.82 146.76 150.94]]
+Step 500: action=0, Q-values=[[21.35 21.09 21.07 20.8  20.92 21.25 20.82 20.72 21.14]]
+Step 600: action=6, Q-values=[[150.69 151.06 150.27 152.22 150.11 152.1  152.56 148.87 150.34]]
+Step 700: action=3, Q-values=[[146.32 146.16 145.54 149.48 146.2  146.71 148.05 145.14 146.45]]
+Step 800: action=3, Q-values=[[132.2  131.93 132.32 134.85 132.4  132.76 132.94 131.82 131.43]]
+[Testing] return: 980.0, steps: 857
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[149.63 149.83 147.84 152.38 149.74 149.62 151.82 146.76 150.94]]
+Step 500: action=0, Q-values=[[21.35 21.09 21.07 20.8  20.92 21.25 20.82 20.72 21.14]]
+Step 600: action=6, Q-values=[[154.63 154.13 154.37 156.05 153.69 155.9  156.1  152.69 154.63]]
+[Testing] return: 860.0, steps: 663
+Step 100: action=2, Q-values=[[364.55 363.01 365.15 360.61 365.09 364.49 360.16 364.82 358.68]]
+Step 200: action=3, Q-values=[[283.1  278.38 281.58 283.15 282.26 279.73 282.29 280.23 281.3 ]]
+Step 300: action=2, Q-values=[[179.48 177.79 179.94 178.54 179.56 179.32 178.83 179.21 177.55]]
+Step 400: action=3, Q-values=[[34.71 34.68 34.66 35.1  34.72 34.64 34.94 34.91 34.85]]
+Step 500: action=2, Q-values=[[30.38 30.58 31.16 30.3  30.34 30.69 30.42 30.86 29.86]]
+Step 600: action=4, Q-values=[[84.63 85.1  84.55 85.41 85.54 83.4  84.54 83.68 85.32]]
+Step 700: action=3, Q-values=[[21.95 21.37 21.36 22.98 22.   21.36 22.57 21.99 22.41]]
+Step 800: action=3, Q-values=[[20.14 20.07 19.8  20.7  20.01 19.74 20.07 20.12 20.35]]
+Step 900: action=5, Q-values=[[12.34 12.76 12.63 12.48 12.24 12.81 12.6  12.48 12.77]]
+[Testing] return: 1770.0, steps: 929
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=3, Q-values=[[149.26 148.72 148.88 151.74 148.78 150.49 150.62 147.74 150.52]]
+Step 500: action=3, Q-values=[[148.64 149.02 148.97 150.43 149.18 150.38 149.5  147.86 148.88]]
+[Testing] return: 850.0, steps: 505
+Step 100: action=2, Q-values=[[364.55 363.01 365.15 360.61 365.09 364.49 360.16 364.82 358.68]]
+Step 200: action=3, Q-values=[[283.1  278.38 281.58 283.15 282.26 279.73 282.29 280.23 281.3 ]]
+Step 300: action=2, Q-values=[[179.48 177.79 179.94 178.54 179.56 179.32 178.83 179.21 177.55]]
+Step 400: action=4, Q-values=[[44.08 43.44 43.95 44.73 44.92 43.76 44.39 43.85 44.62]]
+Step 500: action=4, Q-values=[[77.77 78.34 77.76 78.14 78.8  77.68 77.95 77.53 78.33]]
+Step 600: action=4, Q-values=[[19.15 18.44 18.99 19.12 19.42 19.3  18.61 19.24 19.24]]
+Step 700: action=5, Q-values=[[15.58 15.55 16.03 15.58 15.66 16.06 15.53 15.97 15.81]]
+[Testing] return: 1700.0, steps: 719
+Step 100: action=2, Q-values=[[364.55 363.01 365.15 360.61 365.09 364.49 360.16 364.82 358.68]]
+Step 200: action=3, Q-values=[[283.1  278.38 281.58 283.15 282.26 279.73 282.29 280.23 281.3 ]]
+Step 300: action=2, Q-values=[[179.48 177.79 179.94 178.54 179.56 179.32 178.83 179.21 177.55]]
+Step 400: action=4, Q-values=[[51.47 51.18 51.43 51.71 52.02 51.43 51.57 51.15 51.68]]
+Step 500: action=4, Q-values=[[28.33 28.52 28.49 28.26 28.68 28.39 28.01 28.63 27.83]]
+Step 600: action=2, Q-values=[[27.38 27.81 27.82 27.15 27.63 27.62 27.14 27.7  26.87]]
+Step 700: action=1, Q-values=[[32.03 33.12 32.32 32.51 32.2  32.47 31.94 32.42 32.23]]
+Step 800: action=3, Q-values=[[17.42 17.27 17.66 17.77 17.57 17.57 17.71 17.63 17.51]]
+Step 900: action=2, Q-values=[[20.68 21.22 21.7  21.02 21.44 21.38 20.66 20.66 20.81]]
+Step 1000: action=5, Q-values=[[14.77 15.2  15.14 15.41 15.47 15.53 15.03 14.95 15.29]]
+Step 1100: action=5, Q-values=[[12.97 12.77 13.16 13.06 13.16 13.44 12.9  13.15 13.42]]
+Step 1200: action=5, Q-values=[[12.01 12.08 12.02 12.04 12.08 12.26 11.89 12.15 12.07]]
+[Testing] return: 1880.0, steps: 1207
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[143.97 144.71 144.25 146.43 144.95 145.55 145.25 143.15 145.1 ]]
+Step 500: action=6, Q-values=[[172.4  174.02 168.22 176.84 170.93 169.65 177.54 166.85 173.93]]
+[Testing] return: 860.0, steps: 589
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=1, Q-values=[[161.76 162.2  161.53 160.69 150.22 161.2  160.66 160.82 161.26]]
+Step 500: action=4, Q-values=[[45.14 45.1  43.91 44.94 45.54 45.29 44.83 43.77 45.15]]
+Step 600: action=5, Q-values=[[63.14 63.13 62.73 63.02 63.34 63.81 62.57 62.53 62.68]]
+[Testing] return: 1870.0, steps: 601
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=3, Q-values=[[149.69 149.59 149.51 152.03 150.1  151.13 150.76 148.3  151.09]]
+Step 500: action=3, Q-values=[[148.67 149.04 149.02 150.47 149.57 150.37 149.42 147.81 149.05]]
+[Testing] return: 850.0, steps: 503
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=3, Q-values=[[149.26 148.72 148.88 151.74 148.78 150.49 150.62 147.74 150.52]]
+Step 500: action=3, Q-values=[[150.33 150.63 150.8  152.79 151.49 152.   151.47 149.62 151.02]]
+[Testing] return: 850.0, steps: 505
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=4, Q-values=[[259.87 253.38 261.27 260.56 262.44 261.04 257.74 261.47 258.63]]
+Step 400: action=3, Q-values=[[197.32 196.56 185.88 199.73 198.77 186.34 198.96 189.03 196.84]]
+Step 500: action=1, Q-values=[[83.98 84.18 83.16 83.55 83.43 84.17 83.65 83.3  83.41]]
+Step 600: action=4, Q-values=[[29.23 29.11 28.6  28.84 29.29 29.22 28.14 28.92 29.09]]
+Step 700: action=8, Q-values=[[21.8  21.21 21.4  21.75 21.86 21.82 20.58 21.93 21.99]]
+Step 800: action=5, Q-values=[[23.77 24.16 24.27 23.34 23.54 24.45 22.61 23.76 22.88]]
+Step 900: action=3, Q-values=[[52.24 52.67 51.47 52.91 52.82 52.4  52.21 51.89 52.09]]
+Step 1000: action=5, Q-values=[[31.24 31.49 30.97 31.3  31.78 31.98 30.47 31.12 30.65]]
+[Testing] return: 3330.0, steps: 1011
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=2, Q-values=[[158.25 158.16 158.28 157.08 143.76 158.27 156.99 157.49 157.86]]
+Step 500: action=5, Q-values=[[45.95 46.31 45.21 45.27 45.5  46.69 45.61 44.87 44.55]]
+Step 600: action=5, Q-values=[[38.94 38.26 39.46 38.43 39.1  39.86 38.25 38.7  37.92]]
+Step 700: action=5, Q-values=[[19.79 19.25 20.18 20.14 20.22 20.4  20.09 20.08 20.07]]
+[Testing] return: 1540.0, steps: 747
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=8, Q-values=[[17.11 16.98 16.82 17.16 16.86 17.02 17.23 16.75 17.31]]
+Step 400: action=3, Q-values=[[145.76 146.57 145.88 147.29 147.21 146.99 146.52 144.69 146.26]]
+Step 500: action=0, Q-values=[[21.51 21.13 21.14 20.91 21.03 21.35 20.88 20.82 21.33]]
+Step 600: action=5, Q-values=[[145.89 146.32 145.97 146.67 146.62 147.56 145.92 144.42 145.52]]
+[Testing] return: 890.0, steps: 689
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[145.94 146.44 146.17 148.21 145.56 147.3  147.52 144.82 146.84]]
+Step 500: action=6, Q-values=[[167.01 168.43 164.08 171.39 165.6  165.57 171.73 162.8  168.68]]
+[Testing] return: 860.0, steps: 589
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=1, Q-values=[[161.06 161.2  160.68 160.05 147.76 161.   159.88 159.92 160.87]]
+Step 500: action=8, Q-values=[[57.12 57.38 55.56 57.12 56.73 56.48 57.24 55.5  57.8 ]]
+Step 600: action=7, Q-values=[[22.31 22.66 22.95 22.69 22.29 22.75 21.89 22.98 22.35]]
+[Testing] return: 1350.0, steps: 641
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=6, Q-values=[[166.37 167.78 163.88 169.55 164.99 165.69 169.61 163.37 166.95]]
+Step 500: action=0, Q-values=[[21.95 21.95 21.63 21.65 21.62 21.79 21.76 21.42 21.73]]
+[Testing] return: 850.0, steps: 553
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=2, Q-values=[[158.25 158.16 158.28 157.08 143.76 158.27 156.99 157.49 157.86]]
+Step 500: action=1, Q-values=[[47.22 47.5  45.64 46.9  46.87 46.7  46.9  45.72 47.43]]
+Step 600: action=5, Q-values=[[31.08 31.15 31.3  31.17 31.49 31.83 30.49 30.76 31.26]]
+Step 700: action=4, Q-values=[[17.31 17.88 17.46 18.05 18.51 17.73 17.13 17.39 17.55]]
+Step 800: action=4, Q-values=[[15.29 15.65 15.67 15.66 16.02 15.6  15.21 15.38 15.45]]
+Step 900: action=3, Q-values=[[18.15 18.29 18.57 18.96 18.7  18.74 18.74 18.59 18.81]]
+[Testing] return: 1520.0, steps: 925
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[145.62 146.06 145.54 148.11 145.47 146.56 147.59 144.07 146.61]]
+Step 500: action=6, Q-values=[[167.01 168.43 164.08 171.39 165.6  165.57 171.73 162.8  168.68]]
+[Testing] return: 860.0, steps: 587
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.71 16.77 16.57 16.74 16.52 16.69 16.83 16.43 16.74]]
+Step 400: action=1, Q-values=[[159.79 160.24 159.79 158.99 148.44 159.41 159.06 159.2  159.61]]
+Step 500: action=1, Q-values=[[34.94 35.61 34.08 34.99 34.89 35.48 34.6  34.59 34.55]]
+Step 600: action=2, Q-values=[[74.71 74.19 76.85 73.02 74.94 75.45 72.21 76.13 72.73]]
+Step 700: action=1, Q-values=[[16.27 16.85 16.38 16.53 16.17 16.37 16.03 16.37 16.35]]
+Step 800: action=5, Q-values=[[17.3  17.6  17.61 17.47 17.58 17.7  16.99 17.46 17.49]]
+[Testing] return: 1630.0, steps: 815
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.71 16.77 16.57 16.74 16.52 16.69 16.83 16.43 16.74]]
+Step 400: action=8, Q-values=[[165.42 165.81 165.26 164.95 151.21 165.52 164.82 164.52 165.97]]
+Step 500: action=1, Q-values=[[41.14 41.89 40.14 40.75 40.85 41.02 40.62 40.03 41.31]]
+Step 600: action=5, Q-values=[[17.92 17.79 18.19 17.89 18.32 18.45 17.61 18.   18.  ]]
+Step 700: action=2, Q-values=[[16.15 15.79 16.52 16.52 16.08 16.39 16.02 16.42 16.4 ]]
+[Testing] return: 1400.0, steps: 735
+Step 100: action=2, Q-values=[[364.55 363.01 365.15 360.61 365.09 364.49 360.16 364.82 358.68]]
+Step 200: action=3, Q-values=[[283.1  278.38 281.58 283.15 282.26 279.73 282.29 280.23 281.3 ]]
+Step 300: action=2, Q-values=[[179.48 177.79 179.94 178.54 179.56 179.32 178.83 179.21 177.55]]
+Step 400: action=3, Q-values=[[34.71 34.68 34.66 35.1  34.72 34.64 34.94 34.91 34.85]]
+Step 500: action=2, Q-values=[[27.03 27.09 27.75 26.61 27.49 27.35 26.53 27.5  26.19]]
+Step 600: action=2, Q-values=[[45.4  45.76 45.92 45.58 45.22 45.35 44.38 45.27 45.91]]
+Step 700: action=8, Q-values=[[28.85 27.93 29.18 29.23 29.78 29.3  28.62 28.81 29.88]]
+[Testing] return: 1680.0, steps: 783
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=1, Q-values=[[155.37 156.03 155.78 154.07 140.29 155.24 153.58 154.85 154.6 ]]
+Step 500: action=5, Q-values=[[54.99 55.61 55.47 54.94 55.77 56.76 54.03 55.86 53.87]]
+Step 600: action=5, Q-values=[[18.47 18.11 18.73 18.44 18.83 19.11 18.24 18.57 18.2 ]]
+Step 700: action=5, Q-values=[[20.83 20.44 20.87 20.73 20.79 20.99 20.61 20.6  20.55]]
+[Testing] return: 1340.0, steps: 761
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=3, Q-values=[[149.69 149.59 149.51 152.03 150.1  151.13 150.76 148.3  151.09]]
+Step 500: action=3, Q-values=[[150.33 150.63 150.8  152.79 151.49 152.   151.47 149.62 151.02]]
+[Testing] return: 850.0, steps: 505
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=1, Q-values=[[166.9  167.55 166.61 165.72 153.62 166.65 165.77 165.59 166.52]]
+Step 500: action=8, Q-values=[[59.25 58.38 57.43 59.93 59.02 58.55 60.12 57.97 60.48]]
+Step 600: action=1, Q-values=[[72.34 72.74 71.5  71.4  72.5  72.27 70.77 72.03 70.05]]
+Step 700: action=8, Q-values=[[18.36 17.89 17.99 18.85 18.55 18.39 18.09 18.75 18.89]]
+[Testing] return: 2810.0, steps: 731
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=2, Q-values=[[158.25 158.16 158.28 157.08 143.76 158.27 156.99 157.49 157.86]]
+Step 500: action=1, Q-values=[[47.22 47.5  45.64 46.9  46.87 46.7  46.9  45.72 47.43]]
+Step 600: action=5, Q-values=[[32.62 32.73 32.51 32.98 33.05 33.14 32.3  32.1  33.08]]
+Step 700: action=2, Q-values=[[20.88 20.91 21.65 21.16 21.14 21.5  20.69 21.35 21.48]]
+[Testing] return: 1410.0, steps: 787
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[149.63 149.83 147.84 152.38 149.74 149.62 151.82 146.76 150.94]]
+Step 500: action=0, Q-values=[[21.35 21.09 21.07 20.8  20.92 21.25 20.82 20.72 21.14]]
+Step 600: action=3, Q-values=[[152.46 152.66 151.79 154.69 152.15 153.49 154.5  150.39 152.82]]
+Step 700: action=3, Q-values=[[148.48 148.49 147.61 151.32 148.13 148.87 150.2  146.98 148.57]]
+Step 800: action=3, Q-values=[[127.55 127.24 127.38 129.44 127.69 127.78 127.92 126.9  126.26]]
+[Testing] return: 980.0, steps: 857
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=3, Q-values=[[149.26 148.72 148.88 151.74 148.78 150.49 150.62 147.74 150.52]]
+Step 500: action=3, Q-values=[[150.33 150.63 150.8  152.79 151.49 152.   151.47 149.62 151.02]]
+[Testing] return: 850.0, steps: 505
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.71 16.77 16.57 16.74 16.52 16.69 16.83 16.43 16.74]]
+Step 400: action=1, Q-values=[[159.79 160.24 159.79 158.99 148.44 159.41 159.06 159.2  159.61]]
+Step 500: action=5, Q-values=[[32.5  32.34 31.87 32.2  32.55 33.03 31.4  32.12 32.2 ]]
+Step 600: action=8, Q-values=[[17.95 17.8  17.86 18.3  18.22 18.16 17.88 18.14 18.36]]
+Step 700: action=8, Q-values=[[20.41 20.59 20.53 20.7  20.56 20.54 20.4  20.39 20.79]]
+[Testing] return: 1550.0, steps: 715
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.71 16.77 16.57 16.74 16.52 16.69 16.83 16.43 16.74]]
+Step 400: action=5, Q-values=[[127.09 127.12 128.02 127.32 126.49 128.14 127.15 127.88 126.68]]
+Step 500: action=2, Q-values=[[63.32 63.92 65.45 63.54 63.37 65.4  62.88 64.95 63.22]]
+Step 600: action=5, Q-values=[[66.17 67.48 67.57 65.46 66.72 68.01 64.53 66.78 64.64]]
+Step 700: action=2, Q-values=[[53.84 54.18 55.09 53.43 54.23 55.09 52.73 54.71 52.84]]
+Step 800: action=5, Q-values=[[51.05 50.79 51.57 50.96 51.06 51.9  50.47 51.34 49.83]]
+Step 900: action=2, Q-values=[[49.55 48.54 51.14 49.61 50.89 51.08 48.59 50.92 49.26]]
+[Testing] return: 1590.0, steps: 921
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[144.15 144.41 144.37 146.84 144.25 145.66 145.71 143.21 145.12]]
+Step 500: action=3, Q-values=[[126.32 126.9  124.07 129.72 127.1  124.94 128.17 123.13 127.17]]
+Step 600: action=1, Q-values=[[20.98 21.02 20.65 20.5  20.7  20.79 20.56 20.33 20.67]]
+Step 700: action=0, Q-values=[[77.67 76.26 77.04 77.25 75.68 77.65 76.6  76.43 76.21]]
+[Testing] return: 1080.0, steps: 733
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=3, Q-values=[[149.26 148.72 148.88 151.74 148.78 150.49 150.62 147.74 150.52]]
+Step 500: action=5, Q-values=[[144.56 144.65 144.77 145.46 144.99 145.9  144.95 143.37 144.28]]
+[Testing] return: 850.0, steps: 501
+Step 100: action=2, Q-values=[[364.55 363.01 365.15 360.61 365.09 364.49 360.16 364.82 358.68]]
+Step 200: action=3, Q-values=[[283.1  278.38 281.58 283.15 282.26 279.73 282.29 280.23 281.3 ]]
+Step 300: action=2, Q-values=[[179.48 177.79 179.94 178.54 179.56 179.32 178.83 179.21 177.55]]
+Step 400: action=4, Q-values=[[50.08 49.78 49.84 50.23 50.41 49.95 50.06 49.79 50.06]]
+Step 500: action=4, Q-values=[[81.15 81.39 80.71 81.41 81.96 80.82 81.04 80.59 81.87]]
+Step 600: action=6, Q-values=[[23.6  23.91 23.8  23.82 23.4  23.43 24.04 23.2  23.79]]
+Step 700: action=1, Q-values=[[51.97 52.94 51.82 50.7  51.41 51.24 50.68 51.84 51.27]]
+[Testing] return: 1800.0, steps: 717
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=8, Q-values=[[17.2  17.13 16.85 17.25 17.   17.09 17.29 16.89 17.33]]
+Step 400: action=3, Q-values=[[170.31 170.91 170.03 172.88 169.6  171.56 171.97 169.62 170.97]]
+Step 500: action=3, Q-values=[[167.03 166.97 166.38 168.95 166.11 168.04 167.8  165.6  167.37]]
+[Testing] return: 880.0, steps: 539
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[149.63 149.83 147.84 152.38 149.74 149.62 151.82 146.76 150.94]]
+Step 500: action=0, Q-values=[[21.35 21.09 21.07 20.8  20.92 21.25 20.82 20.72 21.14]]
+Step 600: action=3, Q-values=[[152.46 152.66 151.79 154.69 152.15 153.49 154.5  150.39 152.82]]
+Step 700: action=3, Q-values=[[148.48 148.49 147.61 151.32 148.13 148.87 150.2  146.98 148.57]]
+Step 800: action=3, Q-values=[[127.55 127.24 127.38 129.44 127.69 127.78 127.92 126.9  126.26]]
+[Testing] return: 980.0, steps: 857
+Step 100: action=2, Q-values=[[362.98 361.94 363.42 359.41 363.27 362.88 359.02 362.98 357.34]]
+Step 200: action=3, Q-values=[[278.38 276.52 275.64 279.83 278.07 273.67 279.64 273.89 278.81]]
+Step 300: action=2, Q-values=[[166.5  164.99 167.09 165.13 166.36 166.62 165.5  166.79 164.31]]
+Step 400: action=3, Q-values=[[62.49 63.23 61.99 63.46 62.46 62.79 63.35 61.93 63.37]]
+Step 500: action=2, Q-values=[[34.34 34.92 35.14 34.56 35.   34.86 33.89 34.44 34.16]]
+Step 600: action=3, Q-values=[[23.42 23.81 23.48 24.6  23.6  24.14 24.07 23.95 23.99]]
+Step 700: action=3, Q-values=[[31.61 32.45 32.55 32.74 32.34 32.21 32.59 31.65 32.54]]
+Step 800: action=4, Q-values=[[14.87 14.68 15.05 15.22 15.79 15.55 14.8  14.83 15.03]]
+Step 900: action=5, Q-values=[[12.68 12.57 12.71 13.05 13.03 13.15 12.66 12.63 12.75]]
+Step 1000: action=5, Q-values=[[11.94 11.75 12.15 11.98 12.06 12.45 11.81 12.23 11.74]]
+Step 1100: action=0, Q-values=[[12.65 12.4  12.33 12.55 12.21 12.51 12.26 12.36 12.55]]
+Step 1200: action=0, Q-values=[[12.04 11.77 11.73 11.68 11.72 11.93 11.56 11.88 11.76]]
+Step 1300: action=0, Q-values=[[11.93 11.86 11.61 11.71 11.47 11.72 11.52 11.75 11.9 ]]
+[Testing] return: 3000.0, steps: 1331
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=5, Q-values=[[261.2  254.13 263.52 261.3  264.18 264.7  257.46 264.09 258.74]]
+Step 400: action=4, Q-values=[[199.03 197.79 189.17 201.01 201.23 189.33 199.33 192.09 198.7 ]]
+Step 500: action=5, Q-values=[[91.91 91.77 91.78 90.12 92.08 92.5  89.42 91.12 90.45]]
+Step 600: action=5, Q-values=[[33.11 33.07 32.58 32.52 33.07 33.16 31.97 33.   32.68]]
+Step 700: action=7, Q-values=[[19.89 20.08 20.26 20.19 19.66 20.06 19.53 20.44 20.1 ]]
+[Testing] return: 1970.0, steps: 789
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=3, Q-values=[[149.69 149.59 149.51 152.03 150.1  151.13 150.76 148.3  151.09]]
+Step 500: action=3, Q-values=[[148.64 149.02 148.97 150.43 149.18 150.38 149.5  147.86 148.88]]
+[Testing] return: 850.0, steps: 503
+Step 100: action=2, Q-values=[[362.58 361.25 363.19 358.97 362.98 362.62 358.58 362.84 356.97]]
+Step 200: action=4, Q-values=[[274.75 270.99 271.44 274.92 277.36 269.23 274.49 269.49 274.07]]
+Step 300: action=2, Q-values=[[175.18 173.46 175.84 174.42 175.54 175.44 174.82 175.77 173.61]]
+Step 400: action=5, Q-values=[[59.84 59.13 60.09 59.23 60.11 60.3  59.38 59.44 59.31]]
+Step 500: action=4, Q-values=[[111.59 110.5  110.98 110.91 112.04 110.72 109.9  110.87 110.94]]
+Step 600: action=1, Q-values=[[18.79 19.   18.52 18.64 18.94 18.45 18.6  18.19 18.61]]
+[Testing] return: 1520.0, steps: 683
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[17.05 17.14 16.93 17.21 16.86 17.02 17.29 16.84 17.15]]
+Step 400: action=1, Q-values=[[160.31 161.24 160.94 159.22 146.16 160.66 158.72 159.88 160.02]]
+Step 500: action=5, Q-values=[[57.17 57.96 57.71 56.99 57.88 58.82 56.37 58.07 55.98]]
+Step 600: action=5, Q-values=[[57.04 57.34 58.23 56.72 58.26 58.91 55.99 58.4  55.69]]
+Step 700: action=2, Q-values=[[74.61 73.71 76.4  73.12 75.26 75.92 72.79 75.2  72.33]]
+Step 800: action=5, Q-values=[[20.31 19.88 20.61 20.43 20.32 20.72 20.25 20.44 20.2 ]]
+[Testing] return: 1350.0, steps: 881
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=3, Q-values=[[149.26 148.72 148.88 151.74 148.78 150.49 150.62 147.74 150.52]]
+Step 500: action=3, Q-values=[[147.28 147.46 147.91 149.03 148.51 149.   147.84 146.81 147.54]]
+[Testing] return: 850.0, steps: 505
+Step 100: action=2, Q-values=[[364.55 363.01 365.15 360.61 365.09 364.49 360.16 364.82 358.68]]
+Step 200: action=3, Q-values=[[283.1  278.38 281.58 283.15 282.26 279.73 282.29 280.23 281.3 ]]
+Step 300: action=2, Q-values=[[179.48 177.79 179.94 178.54 179.56 179.32 178.83 179.21 177.55]]
+Step 400: action=4, Q-values=[[50.08 49.78 49.84 50.23 50.41 49.95 50.06 49.79 50.06]]
+Step 500: action=1, Q-values=[[79.55 80.29 79.05 79.26 80.01 79.31 79.24 78.98 80.1 ]]
+Step 600: action=8, Q-values=[[19.38 19.36 19.17 19.52 19.4  19.13 19.33 19.11 19.82]]
+Step 700: action=8, Q-values=[[18.2  18.12 17.15 17.98 17.68 17.28 18.26 17.79 18.4 ]]
+Step 800: action=8, Q-values=[[17.1  16.78 15.94 16.53 16.79 16.13 16.15 16.38 17.27]]
+Step 900: action=6, Q-values=[[16.17 16.25 15.81 15.88 16.02 16.03 16.59 15.33 16.53]]
+Step 1000: action=6, Q-values=[[14.01 13.92 14.07 14.1  13.72 14.17 14.27 14.02 14.04]]
+Step 1100: action=2, Q-values=[[13.59 13.22 13.84 13.22 13.4  13.79 13.19 13.55 13.15]]
+Step 1200: action=8, Q-values=[[14.38 13.63 14.14 14.33 14.1  14.34 14.04 14.01 14.57]]
+Step 1300: action=8, Q-values=[[13.77 13.43 13.45 13.63 13.26 13.51 13.67 13.21 13.86]]
+[Testing] return: 1930.0, steps: 1333
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=3, Q-values=[[149.26 148.72 148.88 151.74 148.78 150.49 150.62 147.74 150.52]]
+Step 500: action=3, Q-values=[[148.67 149.04 149.02 150.47 149.57 150.37 149.42 147.81 149.05]]
+[Testing] return: 850.0, steps: 503
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=1, Q-values=[[161.69 161.81 161.28 160.55 148.55 161.59 160.47 160.47 161.36]]
+Step 500: action=1, Q-values=[[46.29 46.68 44.8  45.97 45.93 45.82 45.92 44.87 46.52]]
+Step 600: action=5, Q-values=[[26.63 26.68 26.57 26.53 26.85 26.98 25.96 26.66 26.29]]
+Step 700: action=5, Q-values=[[18.97 19.19 19.11 19.18 18.94 19.3  18.62 19.24 18.84]]
+[Testing] return: 1490.0, steps: 729
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=3, Q-values=[[149.26 148.72 148.88 151.74 148.78 150.49 150.62 147.74 150.52]]
+Step 500: action=3, Q-values=[[148.64 149.02 148.97 150.43 149.18 150.38 149.5  147.86 148.88]]
+[Testing] return: 850.0, steps: 503
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[143.31 143.85 143.48 145.92 143.19 144.56 145.11 142.2  144.44]]
+Step 500: action=3, Q-values=[[126.32 126.9  124.07 129.72 127.1  124.94 128.17 123.13 127.17]]
+Step 600: action=1, Q-values=[[140.03 140.5  138.76 139.71 139.42 140.47 139.31 138.28 137.8 ]]
+Step 700: action=3, Q-values=[[122.96 122.34 122.18 124.62 122.51 123.34 123.52 121.45 122.73]]
+Step 800: action=3, Q-values=[[130.31 131.03 129.33 133.   129.85 130.41 131.34 129.09 129.94]]
+[Testing] return: 970.0, steps: 869
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=3, Q-values=[[149.69 149.59 149.51 152.03 150.1  151.13 150.76 148.3  151.09]]
+Step 500: action=3, Q-values=[[150.33 150.63 150.8  152.79 151.49 152.   151.47 149.62 151.02]]
+[Testing] return: 850.0, steps: 505
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[141.11 141.39 139.91 143.05 141.64 141.52 142.42 138.57 141.66]]
+Step 500: action=3, Q-values=[[147.86 147.98 148.06 149.71 148.86 149.1  148.67 146.95 148.08]]
+[Testing] return: 860.0, steps: 505
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[145.61 145.24 143.75 147.58 144.71 145.49 146.77 142.91 145.81]]
+Step 500: action=3, Q-values=[[145.66 146.08 145.21 149.25 147.17 146.65 147.9  144.09 147.63]]
+Step 600: action=5, Q-values=[[140.01 139.26 139.78 140.22 140.19 140.85 140.11 138.6  138.63]]
+[Testing] return: 890.0, steps: 605
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=3, Q-values=[[149.26 148.72 148.88 151.74 148.78 150.49 150.62 147.74 150.52]]
+Step 500: action=3, Q-values=[[150.33 150.63 150.8  152.79 151.49 152.   151.47 149.62 151.02]]
+[Testing] return: 850.0, steps: 505
+Step 100: action=2, Q-values=[[364.55 363.01 365.15 360.61 365.09 364.49 360.16 364.82 358.68]]
+Step 200: action=3, Q-values=[[283.1  278.38 281.58 283.15 282.26 279.73 282.29 280.23 281.3 ]]
+Step 300: action=2, Q-values=[[179.48 177.79 179.94 178.54 179.56 179.32 178.83 179.21 177.55]]
+Step 400: action=4, Q-values=[[50.67 50.52 50.52 50.86 51.07 50.58 50.72 50.34 50.76]]
+Step 500: action=2, Q-values=[[29.25 29.45 30.06 29.05 29.87 29.55 28.87 29.62 28.66]]
+Step 600: action=2, Q-values=[[18.57 18.62 19.09 19.02 19.05 19.   18.86 18.65 18.79]]
+Step 700: action=4, Q-values=[[14.87 15.37 14.92 15.09 15.48 15.33 14.91 14.77 14.99]]
+Step 800: action=5, Q-values=[[13.09 13.43 13.41 13.57 13.68 13.85 13.28 13.28 13.44]]
+Step 900: action=5, Q-values=[[11.6  11.96 12.17 11.65 11.64 12.36 11.86 11.7  12.07]]
+Step 1000: action=5, Q-values=[[11.66 11.71 11.81 11.45 11.8  12.01 11.66 11.57 11.8 ]]
+Step 1100: action=5, Q-values=[[11.54 11.48 11.31 11.45 11.39 11.66 11.2  11.54 11.35]]
+Step 1200: action=1, Q-values=[[10.8  10.99 10.65 10.55 10.57 10.87 10.54 10.72 10.94]]
+Step 1300: action=5, Q-values=[[10.32 10.02 10.08  9.71  9.96 10.38  9.76 10.2   9.95]]
+[Testing] return: 2190.0, steps: 1323
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=8, Q-values=[[17.2  17.13 16.85 17.25 17.   17.09 17.29 16.89 17.33]]
+Step 400: action=3, Q-values=[[170.31 170.91 170.03 172.88 169.6  171.56 171.97 169.62 170.97]]
+Step 500: action=3, Q-values=[[167.03 166.97 166.38 168.95 166.11 168.04 167.8  165.6  167.37]]
+[Testing] return: 880.0, steps: 541
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=3, Q-values=[[149.26 148.72 148.88 151.74 148.78 150.49 150.62 147.74 150.52]]
+Step 500: action=3, Q-values=[[150.33 150.63 150.8  152.79 151.49 152.   151.47 149.62 151.02]]
+[Testing] return: 850.0, steps: 505
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.69 16.65 16.5  16.87 16.57 16.61 16.94 16.55 16.51]]
+Step 400: action=6, Q-values=[[209.82 211.76 205.62 211.57 197.99 205.81 214.18 206.88 209.43]]
+Step 500: action=5, Q-values=[[59.28 58.83 59.66 58.83 59.88 60.43 57.61 60.21 58.58]]
+Step 600: action=5, Q-values=[[17.98 17.66 18.06 18.39 18.33 18.48 17.95 18.45 17.89]]
+[Testing] return: 1630.0, steps: 675
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[143.97 144.71 144.25 146.43 144.95 145.55 145.25 143.15 145.1 ]]
+Step 500: action=6, Q-values=[[145.97 147.8  145.07 148.67 146.46 146.26 149.14 143.63 146.55]]
+Step 600: action=3, Q-values=[[147.82 148.28 147.   149.94 148.71 148.07 148.81 146.35 147.49]]
+[Testing] return: 890.0, steps: 681
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[149.63 149.83 147.84 152.38 149.74 149.62 151.82 146.76 150.94]]
+Step 500: action=0, Q-values=[[21.35 21.09 21.07 20.8  20.92 21.25 20.82 20.72 21.14]]
+Step 600: action=5, Q-values=[[155.89 155.54 155.7  157.08 155.75 157.52 156.83 154.2  155.59]]
+[Testing] return: 860.0, steps: 663
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[145.94 146.44 146.17 148.21 145.56 147.3  147.52 144.82 146.84]]
+Step 500: action=3, Q-values=[[125.76 126.72 124.06 130.09 126.77 124.91 127.98 123.63 127.23]]
+Step 600: action=3, Q-values=[[114.71 115.14 114.36 115.99 113.15 115.29 115.51 112.93 114.25]]
+Step 700: action=0, Q-values=[[21.48 21.31 20.96 20.77 20.92 21.16 20.85 20.66 21.04]]
+[Testing] return: 1000.0, steps: 783
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=5, Q-values=[[261.2  254.13 263.52 261.3  264.18 264.7  257.46 264.09 258.74]]
+Step 400: action=3, Q-values=[[200.96 200.14 190.87 202.85 202.82 191.06 201.57 193.78 200.55]]
+Step 500: action=5, Q-values=[[88.94 88.98 88.77 86.94 88.49 89.67 86.37 88.6  87.15]]
+Step 600: action=8, Q-values=[[19.39 18.96 18.99 19.51 19.45 19.43 19.05 19.33 19.73]]
+Step 700: action=8, Q-values=[[25.86 25.62 24.65 26.21 25.18 24.89 25.89 25.65 26.59]]
+[Testing] return: 1990.0, steps: 745
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=4, Q-values=[[275.98 271.12 274.3  276.79 278.04 272.37 276.3  272.97 275.72]]
+Step 300: action=6, Q-values=[[17.05 17.14 16.93 17.21 16.86 17.02 17.29 16.84 17.15]]
+Step 400: action=1, Q-values=[[162.49 162.98 162.21 161.79 147.57 162.65 161.34 161.25 162.63]]
+Step 500: action=1, Q-values=[[38.08 38.6  37.76 37.33 38.02 38.57 37.27 37.68 37.42]]
+Step 600: action=5, Q-values=[[36.99 37.63 36.81 36.25 36.56 37.66 36.43 36.37 36.07]]
+Step 700: action=5, Q-values=[[35.   35.27 35.28 34.76 35.04 35.96 34.18 34.62 34.81]]
+Step 800: action=5, Q-values=[[30.07 30.22 30.17 30.32 30.7  30.72 29.64 29.75 30.55]]
+Step 900: action=5, Q-values=[[26.03 25.99 26.61 26.36 26.74 26.77 25.58 26.08 26.67]]
+Step 1000: action=2, Q-values=[[64.35 64.6  64.91 63.56 64.49 64.47 62.7  64.5  63.44]]
+[Testing] return: 1500.0, steps: 1067
+Step 100: action=2, Q-values=[[364.55 363.01 365.15 360.61 365.09 364.49 360.16 364.82 358.68]]
+Step 200: action=3, Q-values=[[283.1  278.38 281.58 283.15 282.26 279.73 282.29 280.23 281.3 ]]
+Step 300: action=2, Q-values=[[179.48 177.79 179.94 178.54 179.56 179.32 178.83 179.21 177.55]]
+Step 400: action=3, Q-values=[[40.13 39.8  40.09 40.52 40.5  40.05 40.34 40.   40.4 ]]
+Step 500: action=2, Q-values=[[29.25 29.45 30.06 29.05 29.87 29.55 28.87 29.62 28.66]]
+Step 600: action=2, Q-values=[[18.57 18.62 19.09 19.02 19.05 19.   18.86 18.65 18.79]]
+Step 700: action=4, Q-values=[[16.11 16.55 16.23 16.14 16.58 16.4  16.08 15.79 16.21]]
+Step 800: action=4, Q-values=[[13.97 14.68 13.83 14.48 14.81 14.29 14.18 13.93 14.69]]
+Step 900: action=4, Q-values=[[13.97 14.22 14.23 14.43 14.77 14.72 14.18 14.05 14.45]]
+Step 1000: action=5, Q-values=[[12.07 12.08 12.45 11.92 12.12 12.55 12.18 11.95 12.45]]
+[Testing] return: 1810.0, steps: 1089
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=2, Q-values=[[158.25 158.16 158.28 157.08 143.76 158.27 156.99 157.49 157.86]]
+Step 500: action=8, Q-values=[[58.51 58.62 56.89 58.54 58.13 57.82 58.67 56.85 59.2 ]]
+Step 600: action=4, Q-values=[[26.61 27.02 26.72 26.9  27.29 26.93 26.43 26.53 27.12]]
+Step 700: action=5, Q-values=[[37.83 37.76 38.42 37.53 38.49 38.53 36.88 38.06 37.9 ]]
+Step 800: action=2, Q-values=[[73.28 73.02 74.32 71.75 73.28 73.25 70.84 73.75 71.91]]
+Step 900: action=3, Q-values=[[18.02 17.63 17.51 18.5  18.46 17.87 18.07 17.82 18.36]]
+[Testing] return: 1810.0, steps: 911
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[149.63 149.83 147.84 152.38 149.74 149.62 151.82 146.76 150.94]]
+Step 500: action=0, Q-values=[[21.35 21.09 21.07 20.8  20.92 21.25 20.82 20.72 21.14]]
+Step 600: action=6, Q-values=[[150.02 150.11 149.53 151.59 149.41 151.21 151.65 148.12 149.81]]
+Step 700: action=3, Q-values=[[148.48 148.49 147.61 151.32 148.13 148.87 150.2  146.98 148.57]]
+Step 800: action=3, Q-values=[[133.89 132.75 133.8  136.21 134.2  134.22 134.32 133.41 133.11]]
+[Testing] return: 970.0, steps: 829
+Step 100: action=2, Q-values=[[364.55 363.01 365.15 360.61 365.09 364.49 360.16 364.82 358.68]]
+Step 200: action=3, Q-values=[[283.1  278.38 281.58 283.15 282.26 279.73 282.29 280.23 281.3 ]]
+Step 300: action=2, Q-values=[[179.48 177.79 179.94 178.54 179.56 179.32 178.83 179.21 177.55]]
+Step 400: action=1, Q-values=[[41.72 41.95 41.67 41.86 41.68 41.78 41.8  41.57 41.66]]
+Step 500: action=2, Q-values=[[17.75 17.62 17.9  17.59 17.83 17.74 17.63 17.78 17.57]]
+Step 600: action=2, Q-values=[[18.33 18.41 18.95 18.39 18.73 18.74 18.31 18.39 17.98]]
+Step 700: action=5, Q-values=[[14.27 14.47 14.45 13.96 14.27 14.54 13.73 14.29 14.  ]]
+Step 800: action=2, Q-values=[[13.07 13.13 13.22 12.81 12.9  13.18 12.82 12.89 12.79]]
+[Testing] return: 1730.0, steps: 805
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=3, Q-values=[[149.26 148.72 148.88 151.74 148.78 150.49 150.62 147.74 150.52]]
+Step 500: action=3, Q-values=[[150.33 150.63 150.8  152.79 151.49 152.   151.47 149.62 151.02]]
+[Testing] return: 850.0, steps: 505
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=3, Q-values=[[149.26 148.72 148.88 151.74 148.78 150.49 150.62 147.74 150.52]]
+Step 500: action=3, Q-values=[[148.64 149.02 148.97 150.43 149.18 150.38 149.5  147.86 148.88]]
+[Testing] return: 850.0, steps: 505
+Step 100: action=2, Q-values=[[364.55 363.01 365.15 360.61 365.09 364.49 360.16 364.82 358.68]]
+Step 200: action=3, Q-values=[[283.1  278.38 281.58 283.15 282.26 279.73 282.29 280.23 281.3 ]]
+Step 300: action=2, Q-values=[[179.48 177.79 179.94 178.54 179.56 179.32 178.83 179.21 177.55]]
+Step 400: action=4, Q-values=[[50.67 50.52 50.52 50.86 51.07 50.58 50.72 50.34 50.76]]
+Step 500: action=2, Q-values=[[29.25 29.45 30.06 29.05 29.87 29.55 28.87 29.62 28.66]]
+Step 600: action=2, Q-values=[[18.57 18.62 19.09 19.02 19.05 19.   18.86 18.65 18.79]]
+Step 700: action=0, Q-values=[[18.78 18.59 18.74 18.69 18.71 18.68 18.52 18.39 18.31]]
+Step 800: action=5, Q-values=[[13.02 13.38 13.27 13.15 13.36 13.62 12.9  12.98 13.13]]
+Step 900: action=5, Q-values=[[11.42 11.48 11.41 11.08 11.49 11.77 11.22 11.24 11.32]]
+[Testing] return: 1770.0, steps: 997
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[149.63 149.83 147.84 152.38 149.74 149.62 151.82 146.76 150.94]]
+Step 500: action=0, Q-values=[[21.35 21.09 21.07 20.8  20.92 21.25 20.82 20.72 21.14]]
+Step 600: action=3, Q-values=[[153.02 152.95 152.85 155.62 153.28 154.65 154.75 151.48 153.73]]
+[Testing] return: 860.0, steps: 663
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=3, Q-values=[[149.69 149.59 149.51 152.03 150.1  151.13 150.76 148.3  151.09]]
+Step 500: action=3, Q-values=[[150.33 150.63 150.8  152.79 151.49 152.   151.47 149.62 151.02]]
+[Testing] return: 850.0, steps: 505
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=3, Q-values=[[149.26 148.72 148.88 151.74 148.78 150.49 150.62 147.74 150.52]]
+Step 500: action=3, Q-values=[[147.28 147.46 147.91 149.03 148.51 149.   147.84 146.81 147.54]]
+[Testing] return: 850.0, steps: 505
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=3, Q-values=[[149.69 149.59 149.51 152.03 150.1  151.13 150.76 148.3  151.09]]
+Step 500: action=3, Q-values=[[148.64 149.02 148.97 150.43 149.18 150.38 149.5  147.86 148.88]]
+[Testing] return: 850.0, steps: 503
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=3, Q-values=[[149.26 148.72 148.88 151.74 148.78 150.49 150.62 147.74 150.52]]
+Step 500: action=3, Q-values=[[150.33 150.63 150.8  152.79 151.49 152.   151.47 149.62 151.02]]
+[Testing] return: 850.0, steps: 505
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=0, Q-values=[[176.3  174.3  175.62 175.82 163.39 176.19 175.26 174.64 175.4 ]]
+Step 500: action=5, Q-values=[[47.58 47.66 46.73 47.63 47.37 47.87 47.53 46.97 47.68]]
+Step 600: action=0, Q-values=[[83.74 82.31 83.22 82.81 83.56 83.14 82.13 83.49 82.71]]
+Step 700: action=8, Q-values=[[19.52 19.32 18.89 19.4  19.19 19.36 19.14 18.78 19.9 ]]
+Step 800: action=8, Q-values=[[19.2  19.05 19.4  19.62 19.58 19.9  19.37 19.48 20.33]]
+[Testing] return: 1470.0, steps: 887
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[143.31 143.85 143.48 145.92 143.19 144.56 145.11 142.2  144.44]]
+Step 500: action=6, Q-values=[[167.01 168.43 164.08 171.39 165.6  165.57 171.73 162.8  168.68]]
+[Testing] return: 860.0, steps: 587
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=1, Q-values=[[166.9  167.55 166.61 165.72 153.62 166.65 165.77 165.59 166.52]]
+Step 500: action=8, Q-values=[[59.25 58.38 57.43 59.93 59.02 58.55 60.12 57.97 60.48]]
+Step 600: action=1, Q-values=[[71.95 71.99 71.01 70.92 71.95 71.68 70.2  71.57 70.15]]
+Step 700: action=1, Q-values=[[10.96 11.06 10.66 10.99 10.62 10.95 10.51 11.04 10.99]]
+[Testing] return: 2900.0, steps: 755
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[149.63 149.83 147.84 152.38 149.74 149.62 151.82 146.76 150.94]]
+Step 500: action=0, Q-values=[[21.35 21.09 21.07 20.8  20.92 21.25 20.82 20.72 21.14]]
+Step 600: action=3, Q-values=[[155.75 155.58 155.73 157.57 156.08 157.52 156.92 154.29 155.88]]
+[Testing] return: 860.0, steps: 663
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[144.51 144.91 144.57 146.73 144.49 145.91 145.92 143.43 145.39]]
+Step 500: action=6, Q-values=[[172.4  174.02 168.22 176.84 170.93 169.65 177.54 166.85 173.93]]
+[Testing] return: 860.0, steps: 589
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=2, Q-values=[[158.25 158.16 158.28 157.08 143.76 158.27 156.99 157.49 157.86]]
+Step 500: action=1, Q-values=[[48.2  48.65 46.73 47.91 47.91 47.85 47.92 46.73 48.42]]
+Step 600: action=5, Q-values=[[18.28 17.84 18.58 17.99 18.77 19.05 17.62 18.45 18.39]]
+[Testing] return: 1390.0, steps: 697
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[143.31 143.85 143.48 145.92 143.19 144.56 145.11 142.2  144.44]]
+Step 500: action=6, Q-values=[[172.4  174.02 168.22 176.84 170.93 169.65 177.54 166.85 173.93]]
+[Testing] return: 860.0, steps: 587
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[140.96 141.43 141.11 143.14 141.31 142.15 142.35 139.77 141.84]]
+Step 500: action=6, Q-values=[[172.4  174.02 168.22 176.84 170.93 169.65 177.54 166.85 173.93]]
+[Testing] return: 860.0, steps: 587
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=2, Q-values=[[158.25 158.16 158.28 157.08 143.76 158.27 156.99 157.49 157.86]]
+Step 500: action=1, Q-values=[[47.22 47.5  45.64 46.9  46.87 46.7  46.9  45.72 47.43]]
+Step 600: action=5, Q-values=[[31.08 31.15 31.3  31.17 31.49 31.83 30.49 30.76 31.26]]
+Step 700: action=4, Q-values=[[17.31 17.88 17.46 18.05 18.51 17.73 17.13 17.39 17.55]]
+Step 800: action=4, Q-values=[[15.23 14.75 15.34 15.63 15.99 15.72 15.05 15.38 15.66]]
+Step 900: action=3, Q-values=[[14.4  14.48 14.7  14.95 14.77 14.84 14.48 14.94 14.54]]
+[Testing] return: 1520.0, steps: 981
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[140.96 141.43 141.11 143.14 141.31 142.15 142.35 139.77 141.84]]
+Step 500: action=3, Q-values=[[127.42 128.04 125.12 130.89 128.23 125.98 129.35 124.18 128.3 ]]
+Step 600: action=1, Q-values=[[107.58 108.97 107.06 108.15 107.42 107.81 107.14 105.53 106.09]]
+Step 700: action=3, Q-values=[[143.42 142.35 142.83 145.2  143.7  143.57 142.68 142.43 143.26]]
+Step 800: action=2, Q-values=[[ 99.84 100.24 100.35  99.46  99.82 100.24  97.04 100.31  96.53]]
+[Testing] return: 1840.0, steps: 875
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.71 16.77 16.57 16.74 16.52 16.69 16.83 16.43 16.74]]
+Step 400: action=8, Q-values=[[167.32 167.84 167.33 167.08 153.77 167.15 166.94 166.41 167.99]]
+Step 500: action=5, Q-values=[[35.77 35.61 35.15 35.41 36.09 36.19 35.13 35.45 35.91]]
+Step 600: action=5, Q-values=[[27.6  27.61 27.88 27.68 27.94 28.08 27.39 27.44 27.83]]
+Step 700: action=4, Q-values=[[21.71 21.78 22.46 22.3  22.66 22.63 21.5  22.37 22.18]]
+Step 800: action=5, Q-values=[[17.74 17.69 18.14 18.15 17.94 18.38 17.73 18.1  18.22]]
+Step 900: action=5, Q-values=[[16.26 16.06 16.41 16.43 16.54 16.73 15.97 16.53 16.22]]
+Step 1000: action=7, Q-values=[[16.59 16.38 16.81 17.   16.96 17.1  16.35 17.14 16.7 ]]
+Step 1100: action=5, Q-values=[[15.92 15.61 15.88 15.96 16.3  16.52 15.57 16.33 16.11]]
+Step 1200: action=5, Q-values=[[16.9  16.58 17.04 17.05 17.11 17.25 16.64 17.15 16.95]]
+[Testing] return: 1830.0, steps: 1295
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=5, Q-values=[[157.55 155.66 157.26 157.61 149.17 158.05 156.65 156.37 156.54]]
+Step 500: action=3, Q-values=[[120.61 120.29 120.87 121.53 121.21 121.01 120.55 120.46 119.72]]
+[Testing] return: 1270.0, steps: 599
+Step 100: action=2, Q-values=[[364.55 363.01 365.15 360.61 365.09 364.49 360.16 364.82 358.68]]
+Step 200: action=3, Q-values=[[283.1  278.38 281.58 283.15 282.26 279.73 282.29 280.23 281.3 ]]
+Step 300: action=2, Q-values=[[179.48 177.79 179.94 178.54 179.56 179.32 178.83 179.21 177.55]]
+Step 400: action=3, Q-values=[[40.13 39.8  40.09 40.52 40.5  40.05 40.34 40.   40.4 ]]
+Step 500: action=2, Q-values=[[29.25 29.45 30.06 29.05 29.87 29.55 28.87 29.62 28.66]]
+Step 600: action=2, Q-values=[[18.57 18.62 19.09 19.02 19.05 19.   18.86 18.65 18.79]]
+Step 700: action=4, Q-values=[[16.03 16.11 16.21 15.9  16.47 16.29 15.71 15.76 15.93]]
+Step 800: action=2, Q-values=[[44.47 44.17 45.52 43.5  44.33 44.98 43.22 45.   43.96]]
+Step 900: action=8, Q-values=[[31.46 31.   31.58 31.39 31.63 31.71 30.76 30.87 32.3 ]]
+Step 1000: action=2, Q-values=[[27.44 27.58 27.86 27.11 27.73 27.76 26.65 26.92 27.59]]
+[Testing] return: 2500.0, steps: 1023
+Step 100: action=2, Q-values=[[364.55 363.01 365.15 360.61 365.09 364.49 360.16 364.82 358.68]]
+Step 200: action=3, Q-values=[[283.1  278.38 281.58 283.15 282.26 279.73 282.29 280.23 281.3 ]]
+Step 300: action=2, Q-values=[[179.48 177.79 179.94 178.54 179.56 179.32 178.83 179.21 177.55]]
+Step 400: action=4, Q-values=[[49.65 49.25 49.36 49.89 49.96 49.37 49.72 49.36 49.82]]
+Step 500: action=1, Q-values=[[17.92 18.12 17.78 18.03 17.94 17.5  17.95 17.9  17.85]]
+Step 600: action=1, Q-values=[[21.19 21.7  21.05 21.25 21.52 21.   21.3  20.83 21.2 ]]
+Step 700: action=4, Q-values=[[19.17 18.98 18.85 18.82 19.21 18.82 18.43 18.76 18.81]]
+Step 800: action=1, Q-values=[[53.31 54.16 53.26 51.99 52.83 52.54 52.09 53.55 52.31]]
+[Testing] return: 1640.0, steps: 815
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.66 16.62 16.45 16.78 16.43 16.62 16.84 16.41 16.76]]
+Step 400: action=2, Q-values=[[158.25 158.16 158.28 157.08 143.76 158.27 156.99 157.49 157.86]]
+Step 500: action=1, Q-values=[[47.22 47.5  45.64 46.9  46.87 46.7  46.9  45.72 47.43]]
+Step 600: action=5, Q-values=[[31.13 31.74 31.38 31.15 31.45 31.82 30.63 30.7  31.24]]
+Step 700: action=5, Q-values=[[19.93 19.94 20.59 20.24 20.36 20.62 19.86 20.35 20.61]]
+[Testing] return: 1440.0, steps: 765
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=8, Q-values=[[17.2  17.13 16.85 17.25 17.   17.09 17.29 16.89 17.33]]
+Step 400: action=3, Q-values=[[170.31 170.91 170.03 172.88 169.6  171.56 171.97 169.62 170.97]]
+Step 500: action=0, Q-values=[[22.39 22.26 22.04 21.94 21.98 22.18 22.04 21.77 22.18]]
+[Testing] return: 890.0, steps: 569
+Step 100: action=4, Q-values=[[366.41 365.04 367.09 361.62 367.14 366.35 361.18 366.74 359.86]]
+Step 200: action=3, Q-values=[[284.22 277.93 283.19 285.16 284.01 281.51 284.69 281.95 283.69]]
+Step 300: action=6, Q-values=[[16.92 16.86 16.71 16.94 16.73 16.9  17.04 16.63 16.99]]
+Step 400: action=3, Q-values=[[146.96 147.96 147.31 150.56 147.58 148.65 149.16 146.22 148.69]]
+Step 500: action=3, Q-values=[[127.42 128.04 125.12 130.89 128.23 125.98 129.35 124.18 128.3 ]]
+Step 600: action=1, Q-values=[[140.03 140.5  138.76 139.71 139.42 140.47 139.31 138.28 137.8 ]]
+Step 700: action=3, Q-values=[[122.96 122.34 122.18 124.62 122.51 123.34 123.52 121.45 122.73]]
+[Testing] return: 930.0, steps: 757
+==== SLURM job completed at Sun Nov 22 08:52:42 AM EST 2026 ====
