@@ -20,7 +20,7 @@ train_env: Box(0, 255, (4, 84, 84), uint8) Discrete(9)
 What device(s) can torch use in your environment?
 GPU is available, using cuda
 
-CCN Model Structure: Reduced FC (128)
+CCN Model Structure: fc128
 
 (conv1): Conv2d(4, 32, kernel_size=(8, 8), stride=(4, 4))
     weight: torch.Size([32, 4, 8, 8])
